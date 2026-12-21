@@ -17,6 +17,10 @@ sans intervention humaine.
 
 Créer `scripts/NNNN.json` (numéro sur 4 chiffres).
 
+**Script préparé à l'avance** : si `scripts/NNNN.json` existe déjà pour ce numéro
+(validé avec l'utilisateur), l'utiliser tel quel au lieu d'en écrire un nouveau,
+puis passer à l'étape 2.
+
 **Thème de la chaîne** : mindset, argent, discipline, productivité,
 habitudes, business. Ton direct, tutoiement, phrases courtes et percutantes,
 en français.

@@ -1,0 +1,15 @@
+{
+  "number": 1,
+  "theme": "discipline plutôt que motivation",
+  "scenes": [
+    { "anim": "slam", "text": "La *motivation* ne dure pas.", "prop": "arrows" },
+    { "anim": "strike", "text": "Ce qui te fait avancer, c'est la motivation.", "strike": "motivation.", "replace": "DISCIPLINE." },
+    { "anim": "swap", "prefix": "Chaque matin, tu choisis ton", "options": ["confort", "excuse", "écran", "PROGRÈS"] },
+    { "anim": "count", "value": 37, "prefix": "×", "label": "plus fort en un an, à +1 % par jour.", "prop": "chart" },
+    { "anim": "stack", "lines": ["Pas envie ?", "*Fais-le*", "quand même."], "bg": "discipline" },
+    { "anim": "split", "lines": ["Les résultats suivent", "*la régularité.*"], "prop": "rings" },
+    { "anim": "rise", "text": "Abonne-toi pour ta dose de *discipline.*" }
+  ],
+  "title": "La motivation ne suffit pas. La discipline, si.",
+  "caption": "La motivation va et vient. La discipline reste. 1 % par jour, c'est ×37 en un an. #discipline #mindset #motivation #habitudes #productivite"
+}
