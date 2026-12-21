@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// Render a 16:9 kinetic-typography motion-design video from a script JSON.
+// Usage: node engine/render.js <script.json> <out.mp4>
+//        node engine/render.js <script.json> <out.png> --stills   (contact sheet: 3 frames per scene, for QA)
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawn, execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const FPS = 30, W = 1920, H = 1080, SR = 44100;
+const BPM = 100, BEAT = 60 / BPM;
+
+// Scene length = travel + reveal + reading time, snapped to whole beats so cuts land on the music.
+function timeline(script) {
+  let t = 0;
+  const scenes = script.scenes.map((s, i) => {
+    const txt = [s.text, s.prefix, s.label, ...(s.lines || [])].filter(Boolean).join(' ');
+    const words = txt.split(/ +/).filter(Boolean).length;
+    const extra = { swap: (s.options || []).length * 0.42 + 0.6, count: 1.4, strike: 1.3, stack: 0.4, split: 0.3 }[s.anim] || 0;
+    const last = i === script.scenes.length - 1;
+    const raw = 2.0 + words * 0.32 + extra + (last ? 1.2 : 0);
+    const dur = Math.max(4, Math.round(raw / BEAT)) * BEAT;
+    const out = { ...s, start: t, end: t + dur };
+    t += dur;
+    return out;
+  });
+  return { scenes, total: t };
+}
+
+// ---------- music + sound design, all synthesized (royalty free) ----------
+function synthAudio(tl, events, seed) {
+  const n = Math.ceil((tl.total + 0.3) * SR);
+  const M = new Float32Array(n), FX = new Float32Array(n);
+  let s = seed >>> 0;
+  const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296) * 2 - 1;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const add = (B, i, v) => { if (i >= 0 && i < n) B[i] += v; };
+
+  // Progression: vi - IV - I - V in A minor / C major (uplifting pop feel)
+  const prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  const roots = [33, 29, 36, 31];
+  const beats = Math.ceil(tl.total / BEAT) + 2;
+  const duck = new Float32Array(n).fill(1);
+  for (let b = 0; b < beats; b++) {
+    const t0 = b * BEAT, i0 = Math.floor(t0 * SR), bar = Math.floor(b / 4), ch = prog[bar % 4], intro = b < 4;
+    // kick on every beat (half-time in the intro)
+    if (!intro || b % 2 === 0) for (let j = 0; j < SR * 0.35; j++) {
+      const t = j / SR; add(M, i0 + j, 0.55 * Math.sin(2 * Math.PI * (45 + 110 * Math.exp(-t * 28)) * t) * Math.exp(-t * 9));
+      if (i0 + j < n) duck[i0 + j] = Math.min(duck[i0 + j], 0.45 + 0.55 * Math.min(1, t / 0.22));
+    }
+    // clap on 2 and 4
+    if (!intro && b % 2 === 1) { let lp = 0; for (let j = 0; j < SR * 0.18; j++) { const t = j / SR; const x = rnd(); const hp = x - lp; lp = x; add(M, i0 + j, 0.22 * hp * (Math.exp(-t * 30) + 0.5 * Math.exp(-Math.abs(t - 0.012) * 60))); } }
+    // hats on 8ths
+    for (const h of [0, 0.5]) { const j0 = i0 + Math.floor(h * BEAT * SR); let lp = 0; for (let j = 0; j < SR * 0.04; j++) { const x = rnd(); const hp = x - lp; lp = x; add(M, j0 + j, (h ? 0.07 : 0.045) * hp * Math.exp(-j / SR * 90)); } }
+    // bass: root on 8ths, plucky saw
+    const f = mtof(roots[bar % 4] + 12);
+    for (const h of [0, 0.5]) {
+      const j0 = i0 + Math.floor(h * BEAT * SR);
+      for (let j = 0; j < SR * BEAT * 0.45; j++) { const t = j / SR, ph = (f * t) % 1; add(M, j0 + j, 0.12 * (2 * ph - 1) * Math.exp(-t * 6) * (1 - Math.exp(-t * 400))); }
+    }
+    // chord stabs on the off-beat
+    if (!intro || b % 4 === 3) {
+      const j0 = i0 + Math.floor(0.5 * BEAT * SR);
+      ch.forEach((m) => { const fr = mtof(m + 12); for (let j = 0; j < SR * 0.28; j++) { const t = j / SR; add(M, j0 + j, 0.035 * (Math.sin(2 * Math.PI * fr * t) + 0.5 * Math.sin(4 * Math.PI * fr * t)) * Math.exp(-t * 11)); } });
+    }
+  }
+  // airy pad
+  for (let i = 0; i < n; i++) {
+    const t = i / SR, ch = prog[Math.floor(t / (BEAT * 4)) % 4];
+    let v = 0; ch.forEach((m) => { const f = mtof(m); v += Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * f * 1.004 * t); });
+    M[i] += 0.01 * v * Math.min(1, t / 1.5);
+  }
+  // ---- sound effects from animation cues ----
+  const last = {};
+  events.forEach(({ t, type }) => {
+    if (last[type] !== undefined && t - last[type] < 0.045) return; last[type] = t;
+    const i0 = Math.floor(t * SR);
+    if (type === 'impact') {
+      for (let j = 0; j < SR * 0.45; j++) { const tt = j / SR; add(FX, i0 + j, 0.38 * Math.sin(2 * Math.PI * (40 + 90 * Math.exp(-tt * 25)) * tt) * Math.exp(-tt * 10) + 0.1 * rnd() * Math.exp(-tt * 45)); }
+    } else if (type === 'whoosh' || type === 'swish') {
+      const len = type === 'whoosh' ? 0.6 : 0.35, amp = type === 'whoosh' ? 0.5 : 0.22, j0 = i0 - Math.floor(len * 0.6 * SR); let lp = 0;
+      for (let j = 0; j < SR * len; j++) { const ph = j / (SR * len), env = Math.sin(Math.PI * ph) ** 2; lp += (0.02 + 0.3 * ph) * (rnd() - lp); add(FX, j0 + j, amp * lp * env); }
+    } else if (type === 'tick') {
+      for (let j = 0; j < SR * 0.03; j++) { const tt = j / SR; add(FX, i0 + j, 0.12 * Math.sin(2 * Math.PI * 2400 * tt) * Math.exp(-tt * 160)); }
+    } else if (type === 'pop') {
+      let ph = 0; for (let j = 0; j < SR * 0.12; j++) { const tt = j / SR; ph += 2 * Math.PI * (500 + 1400 * Math.exp(-tt * 40)) / SR; add(FX, i0 + j, 0.2 * Math.sin(ph) * Math.exp(-tt * 28)); }
+    } else if (type === 'scratch') {
+      let lp = 0; for (let j = 0; j < SR * 0.25; j++) { const tt = j / SR; lp += 0.5 * (rnd() - lp); add(FX, i0 + j, 0.2 * lp * Math.sin(Math.PI * tt / 0.25)); }
+    }
+  });
+  const pcm = Buffer.alloc(44 + n * 4);
+  pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + n * 4, 4); pcm.write('WAVE', 8);
+  pcm.write('fmt ', 12); pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);
+  pcm.writeUInt32LE(SR, 24); pcm.writeUInt32LE(SR * 4, 28); pcm.writeUInt16LE(4, 32); pcm.writeUInt16LE(16, 34);
+  pcm.write('data', 36); pcm.writeUInt32LE(n * 4, 40);
+  const dl = Math.floor(0.011 * SR); // tiny Haas delay on FX for width
+  for (let i = 0; i < n; i++) {
+    const t = i / SR, fade = Math.max(0, Math.min(1, (tl.total - t) / 1.5, t / 0.02));
+    const m = M[i] * duck[i] * 0.9;
+    const l = Math.tanh((m + FX[i]) * 1.3) * fade, r = Math.tanh((m + (i >= dl ? FX[i - dl] : 0)) * 1.3) * fade;
+    pcm.writeInt16LE(Math.round(l * 0.88 * 32767), 44 + i * 4);
+    pcm.writeInt16LE(Math.round(r * 0.88 * 32767), 46 + i * 4);
+  }
+  return pcm;
+}
+
+async function openPage(script, tl) {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  await page.goto('file://' + path.join(__dirname, 'template.html'));
+  await page.evaluate(() => Promise.all(['900 50px Blk', '700 50px Bld', '600 50px Txt'].map((f) => document.fonts.load(f))));
+  const names = await page.evaluate(() => window.ANIM_NAMES);
+  const bad = tl.scenes.filter((s) => !names.includes(s.anim)).map((s) => s.anim);
+  if (bad.length) throw new Error(`Unknown anim(s): ${bad.join(', ')}. Allowed: ${names.join(', ')}`);
+  const info = await page.evaluate((d) => window.setup(d), {
+    scenes: tl.scenes, total: tl.total, accent: script.accent, handle: script.handle, seed: script.number || 1,
+  });
+  return { browser, page, events: info.events };
+}
+
+async function main() {
+  const [scriptPath, outPath, flag] = process.argv.slice(2);
+  if (!scriptPath || !outPath) { console.error('Usage: render.js <script.json> <out.mp4|out.png> [--stills]'); process.exit(1); }
+  const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  const tl = timeline(script);
+  if (tl.total < 10 || tl.total > 90) throw new Error(`Duration ${tl.total.toFixed(1)}s outside 10-90s`);
+  fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kt-'));
+  const { browser, page, events } = await openPage(script, tl);
+
+  if (flag === '--stills') {
+    const rows = [];
+    for (const [i, s] of tl.scenes.entries()) {
+      const files = [];
+      for (const f of [0.15, 0.45, 0.85]) {
+        await page.evaluate((t) => window.render(t), s.start + (s.end - s.start) * f);
+        const p = path.join(tmp, `s${i}_${f}.png`); await page.screenshot({ path: p }); files.push(p);
+      }
+      const row = path.join(tmp, `row${i}.png`);
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex',
+        files.map((_, j) => `[${j}]scale=480:-1[v${j}]`).join(';') + ';' + files.map((_, j) => `[v${j}]`).join('') + `hstack=${files.length}`, '-frames:v', '1', '-update', '1', row]);
+      rows.push(row);
+    }
+    await browser.close();
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...rows.flatMap((f) => ['-i', f]), '-filter_complex',
+      rows.length > 1 ? rows.map((_, j) => `[${j}]`).join('') + `vstack=${rows.length}` : 'null', '-frames:v', '1', '-update', '1', outPath]);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log(JSON.stringify({ out: outPath, scenes: tl.scenes.length, duration: +tl.total.toFixed(2) }));
+    return;
+  }
+
+  const wav = path.join(tmp, 'audio.wav');
+  fs.writeFileSync(wav, synthAudio(tl, events, (script.number || 1) * 31 + 7));
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
+    '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-i', wav, '-map', '0:v', '-map', '1:a',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const frames = Math.ceil(tl.total * FPS);
+  for (let f = 0; f < frames; f++) {
+    await page.evaluate((t) => window.render(t), f / FPS);
+    const jpg = await page.screenshot({ type: 'jpeg', quality: 93 });
+    if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
+    if (f % 300 === 0) console.log(`frame ${f}/${frames}`);
+  }
+  ff.stdin.end();
+  await new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
+  await browser.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(JSON.stringify({ out: outPath, duration: +tl.total.toFixed(2), frames }));
+}
+
+main().catch((e) => { console.error(e.message || e); process.exit(1); });

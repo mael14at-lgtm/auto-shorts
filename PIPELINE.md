@@ -1,0 +1,145 @@
+# Pipeline quotidien — instructions pour la tâche planifiée
+
+Ce fichier est lu par Claude à chaque exécution de la tâche planifiée.
+Il décrit, dans l'ordre, comment créer et publier **une** vidéo par jour,
+sans intervention humaine.
+
+## 0. Préparer la session
+
+1. Attacher le dépôt avec l'outil `add_repo`
+   (owner `mael14at-lgtm`, repo `auto-shorts`, access `push`),
+   puis le cloner comme l'outil l'indique.
+2. Lire `history.json`. Le prochain numéro est `max(number) + 1` (1 si la liste est vide).
+3. Si une vidéo a déjà été publiée aujourd'hui (date du jour, fuseau
+   `Europe/Zurich`, présente dans `history.json`), **s'arrêter** : rien à faire.
+
+## 1. Écrire le script
+
+Créer `scripts/NNNN.json` (numéro sur 4 chiffres).
+
+**Thème de la chaîne** : mindset, argent, discipline, productivité,
+habitudes, business. Ton direct, tutoiement, phrases courtes et percutantes,
+en français.
+
+**Règles**
+
+- Sujet et angle **différents** de tous ceux de `history.json`
+  (comparer les champs `theme` et `title`).
+- Texte **original** : jamais de citation d'une personne réelle,
+  jamais de copie d'un créateur.
+- Pas de statistique ni de chiffre présenté comme un fait, sauf s'il est
+  connu et vérifiable. Sinon, préférer des chiffres non factuels
+  (« 365 jours », « 1 % par jour »).
+- Pas de promesse d'argent facile, pas de conseil financier précis.
+- 6 à 8 scènes. La première est un hook fort (question ou affirmation choc).
+  La dernière est un appel à s'abonner.
+- Jamais deux fois la même animation d'affilée. Utiliser au moins 5 animations
+  différentes.
+- Mots mis en avant entre astérisques : `*argent*`. 1 ou 2 par scène, maximum.
+- Durée totale visée : 25 à 40 s (le moteur calcule la durée de chaque scène).
+
+**Format** (exemple complet : `examples/exemple.json`)
+
+```json
+{
+  "number": 2,
+  "theme": "résumé du sujet en quelques mots",
+  "scenes": [
+    { "anim": "slam",   "text": "Tu cours après *l'argent* ?", "prop": "coins" },
+    { "anim": "strike", "text": "Le problème c'est pas l'argent.", "strike": "l'argent.", "replace": "TOI." },
+    { "anim": "swap",   "prefix": "Ce qui te rend riche, c'est ta", "options": ["chance", "diplôme", "patience", "VALEUR"] },
+    { "anim": "stack",  "lines": ["Apprends.", "Construis.", "*Répète.*"], "bg": "focus" },
+    { "anim": "count",  "value": 365, "suffix": " jours", "label": "pour devenir quelqu'un d'autre.", "prop": "rings" },
+    { "anim": "split",  "lines": ["L'argent suit", "*la valeur.*"], "prop": "chart" },
+    { "anim": "rise",   "text": "Abonne-toi pour ta dose de *mindset.*" }
+  ],
+  "title": "Titre YouTube (max 90 caractères)",
+  "caption": "Légende courte + 4 à 6 hashtags pertinents"
+}
+```
+
+**Animations disponibles (`anim`)**
+
+| anim     | champs                                 | effet |
+|----------|----------------------------------------|-------|
+| `slam`   | `text`                                 | les mots arrivent un par un |
+| `rise`   | `text`                                 | les lettres montent, surligneur sur les mots `*...*` |
+| `split`  | `lines` (2 lignes)                     | lignes qui glissent en sens opposés, la ligne avec `*` est encadrée |
+| `stack`  | `lines` (2 à 4 mots courts), `bg`      | grands mots empilés, plein / contour |
+| `swap`   | `prefix`, `options` (3 à 5)            | mot qui défile, le dernier est retenu |
+| `count`  | `value`, `prefix`, `suffix`, `label`   | chiffre qui roule |
+| `strike` | `text`, `strike` (mot exact du texte), `replace` | mot barré puis remplacé |
+
+`prop` (optionnel, décor animé derrière le texte) : `coins`, `chart`, `arrows`, `rings`.
+`bg` (optionnel) : grand mot en contour à l'arrière-plan.
+Ne pas définir `theme` dans les scènes : le thème clair est le style de la chaîne.
+
+## 2. Vérifier le rendu
+
+```bash
+node engine/render.js scripts/NNNN.json /tmp/stills.png --stills
+```
+
+Ouvrir l'image (une ligne par scène, 3 instants). Corriger le script si un texte
+déborde, se chevauche ou est illisible, puis recommencer.
+Le rendu doit réussir sans erreur (le moteur refuse une animation inconnue et
+une durée hors de 10 à 90 s).
+
+## 3. Rendre la vidéo
+
+```bash
+node engine/render.js scripts/NNNN.json out/NNNN.mp4
+```
+
+Compter environ 5 à 10 minutes. Vérifier avec `ffprobe` : 1920×1080, piste audio
+présente, durée cohérente.
+
+## 4. Mettre la vidéo en ligne
+
+La vidéo va sur la branche `media` (réécrite à chaque fois, 3 dernières vidéos
+seulement) pour que le dépôt ne grossisse pas :
+
+```bash
+bash tools/push_media.sh out/NNNN.mp4
+```
+
+URL publique :
+`https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/NNNN.mp4`
+Vérifier avec `curl -sI` que l'URL répond 200 avant de publier.
+
+## 5. Publier via Metricool
+
+Outil `createScheduledPost` du connecteur Metricool :
+
+- `blogId` : `8383078` (marque « Briwald »), fuseau `Europe/Zurich`.
+- Date : aujourd'hui à 18:00 (Europe/Zurich). Si 18:00 est déjà passé ou à
+  moins de 15 minutes, prendre maintenant + 15 minutes.
+- `info` :
+  - `autoPublish: true`, `draft: false`
+  - `text` : la `caption` du script
+  - `media` : [URL publique de l'étape 4]
+  - `providers` : `instagram`, `tiktok`, `youtube`
+  - `instagramData` : `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
+  - `tiktokData` : `{"privacyOption": "PUBLIC_TO_EVERYONE", "title": <title>, "isAigc": true}`
+  - `youtubeData` : `{"title": <title>, "type": "video", "privacy": "public", "madeForKids": false, "category": "EDUCATION", "tags": [3 à 6 mots-clés]}`
+  - `publicationDate` : `{"dateTime": "...", "timezone": "Europe/Zurich"}`
+
+Si un réseau refuse, publier sur les autres et noter l'erreur dans `history.json`.
+
+## 6. Enregistrer et pousser
+
+Ajouter une entrée à `history.json` :
+
+```json
+{ "number": 2, "date": "AAAA-MM-JJ", "theme": "...", "title": "...",
+  "video_url": "...", "scheduled_for": "...", "metricool": "ok | erreur ..." }
+```
+
+Puis commit sur `main` (`scripts/NNNN.json` + `history.json`) et push.
+Ne jamais committer `out/` sur `main`.
+
+## En cas d'échec
+
+Ne jamais publier une vidéo qui n'a pas passé les étapes 2 et 3.
+Si une étape échoue deux fois, s'arrêter et noter l'erreur dans `history.json`
+(entrée avec `"metricool": "non publié : <raison>"`), puis committer.

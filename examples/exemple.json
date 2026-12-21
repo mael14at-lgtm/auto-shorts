@@ -1,0 +1,16 @@
+{
+  "number": 1,
+  "accent": "#2F6BFF",
+  "theme": "arrête de courir après l'argent",
+  "scenes": [
+    { "anim": "slam", "text": "Tu cours après *l'argent* ?", "prop": "coins" },
+    { "anim": "strike", "text": "Le problème c'est pas l'argent.", "strike": "l'argent.", "replace": "TOI." },
+    { "anim": "swap", "prefix": "Ce qui te rend riche, c'est ta", "options": ["chance", "diplôme", "patience", "VALEUR"] },
+    { "anim": "stack", "lines": ["Apprends.", "Construis.", "*Répète.*"], "bg": "focus" },
+    { "anim": "count", "value": 365, "suffix": " jours", "label": "pour devenir quelqu'un d'autre.", "prop": "rings" },
+    { "anim": "split", "lines": ["L'argent suit", "*la valeur.*"], "prop": "chart" },
+    { "anim": "rise", "text": "Abonne-toi pour ta dose de *mindset.*" }
+  ],
+  "title": "Arrête de courir après l'argent",
+  "caption": "Arrête de courir après l'argent. Deviens la valeur. #argent #mindset #business #motivation"
+}
