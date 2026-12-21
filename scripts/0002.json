@@ -1,0 +1,22 @@
+{
+ "number": 2,
+ "theme": "attention et temps d'écran",
+ "scenes": [
+  { "anim": "slam", "text": "Ton téléphone te vole *un mois* par an.", "prop": "arrows",
+    "say": "Ton téléphone te vole un mois par an." },
+  { "anim": "count", "value": 30, "suffix": " jours", "label": "par an, à 2 h d'écran par jour.", "prop": "rings",
+    "say": "Deux heures d'écran par jour, c'est trente jours entiers chaque année." },
+  { "anim": "strike", "text": "Ce qui te manque, c'est le temps.", "strike": "temps.", "replace": "FOCUS.",
+    "say": "Ce qui te manque, ce n'est pas le temps. C'est le focus." },
+  { "anim": "swap", "prefix": "Chaque scroll te coûte ton", "options": ["énergie", "sommeil", "calme", "AVENIR"],
+    "say": "Chaque scroll te coûte ton énergie, ton sommeil, ton calme… et ton avenir." },
+  { "anim": "stack", "lines": ["Coupe.", "Pose.", "*Avance.*"], "bg": "focus",
+    "say": "Coupe les notifications. Pose ton téléphone. Avance." },
+  { "anim": "split", "lines": ["Protège ton attention,", "*elle construit ta vie.*"], "prop": "chart",
+    "say": "Protège ton attention, elle construit ta vie." },
+  { "anim": "rise", "text": "Abonne-toi et reprends le *contrôle.*",
+    "say": "Abonne-toi, et reprends le contrôle." }
+ ],
+ "title": "Ton téléphone te vole un mois par an",
+ "caption": "2 h d'écran par jour, c'est 30 jours par an. Reprends ton attention. #focus #productivite #mindset #discipline #habitudes"
+}
