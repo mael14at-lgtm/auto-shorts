@@ -1,15 +1,93 @@
 {
-  "number": 1,
-  "theme": "discipline plutôt que motivation",
-  "scenes": [
-    { "anim": "slam", "text": "La *motivation* ne dure pas.", "prop": "arrows" },
-    { "anim": "strike", "text": "Ce qui te fait avancer, c'est la motivation.", "strike": "motivation.", "replace": "DISCIPLINE." },
-    { "anim": "swap", "prefix": "Chaque matin, tu choisis ton", "options": ["confort", "excuse", "écran", "PROGRÈS"] },
-    { "anim": "count", "value": 37, "prefix": "×", "label": "plus fort en un an, à +1 % par jour.", "prop": "chart" },
-    { "anim": "stack", "lines": ["Pas envie ?", "*Fais-le*", "quand même."], "bg": "discipline" },
-    { "anim": "split", "lines": ["Les résultats suivent", "*la régularité.*"], "prop": "rings" },
-    { "anim": "rise", "text": "Abonne-toi pour ta dose de *discipline.*" }
-  ],
-  "title": "La motivation ne suffit pas. La discipline, si.",
-  "caption": "La motivation va et vient. La discipline reste. 1 % par jour, c'est ×37 en un an. #discipline #mindset #motivation #habitudes #productivite"
+ "number": 1,
+ "theme": "discipline plutôt que motivation",
+ "scenes": [
+  {
+   "anim": "slam",
+   "text": "La *motivation* ne dure pas.",
+   "prop": "arrows",
+   "say": "La motivation ne dure pas.",
+   "vo": [
+    0,
+    1.8
+   ]
+  },
+  {
+   "anim": "strike",
+   "text": "Ce qui te fait avancer, c'est la motivation.",
+   "strike": "motivation.",
+   "replace": "DISCIPLINE.",
+   "say": "Ce qui te fait avancer, ce n'est pas la motivation. C'est la discipline.",
+   "vo": [
+    1.974,
+    5.712
+   ]
+  },
+  {
+   "anim": "swap",
+   "prefix": "Chaque matin, tu choisis ton",
+   "options": [
+    "confort",
+    "excuse",
+    "écran",
+    "PROGRÈS"
+   ],
+   "say": "Chaque matin, tu choisis : ton confort, tes excuses, ton écran… ou ton progrès.",
+   "vo": [
+    5.886,
+    10.96
+   ]
+  },
+  {
+   "anim": "count",
+   "value": 37,
+   "prefix": "×",
+   "label": "plus fort en un an, à +1 % par jour.",
+   "prop": "chart",
+   "say": "Un pour cent de mieux chaque jour, et tu es trente-sept fois plus fort en un an.",
+   "vo": [
+    11.134,
+    14.779
+   ]
+  },
+  {
+   "anim": "stack",
+   "lines": [
+    "Pas envie ?",
+    "*Fais-le*",
+    "quand même."
+   ],
+   "bg": "discipline",
+   "say": "Pas envie ? Fais-le quand même.",
+   "vo": [
+    14.988,
+    16.683
+   ]
+  },
+  {
+   "anim": "split",
+   "lines": [
+    "Les résultats suivent",
+    "*la régularité.*"
+   ],
+   "prop": "rings",
+   "say": "Les résultats suivent la régularité.",
+   "vo": [
+    16.834,
+    18.703
+   ]
+  },
+  {
+   "anim": "rise",
+   "text": "Abonne-toi pour ta dose de *discipline.*",
+   "say": "Abonne-toi pour ta dose de discipline.",
+   "vo": [
+    18.854,
+    20.898
+   ]
+  }
+ ],
+ "title": "La motivation ne suffit pas. La discipline, si.",
+ "caption": "La motivation va et vient. La discipline reste. 1 % par jour, c'est ×37 en un an. #discipline #mindset #motivation #habitudes #productivite",
+ "voice": "../voice/0001.mp3"
 }

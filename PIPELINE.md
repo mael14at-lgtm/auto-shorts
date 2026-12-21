@@ -49,7 +49,8 @@ en français.
   "number": 2,
   "theme": "résumé du sujet en quelques mots",
   "scenes": [
-    { "anim": "slam",   "text": "Tu cours après *l'argent* ?", "prop": "coins" },
+    { "anim": "slam",   "text": "Tu cours après *l'argent* ?", "prop": "coins",
+      "say": "Tu cours après l'argent ?", "vo": [0, 1.4] },
     { "anim": "strike", "text": "Le problème c'est pas l'argent.", "strike": "l'argent.", "replace": "TOI." },
     { "anim": "swap",   "prefix": "Ce qui te rend riche, c'est ta", "options": ["chance", "diplôme", "patience", "VALEUR"] },
     { "anim": "stack",  "lines": ["Apprends.", "Construis.", "*Répète.*"], "bg": "focus" },
@@ -77,6 +78,31 @@ en français.
 `prop` (optionnel, décor animé derrière le texte) : `coins`, `chart`, `arrows`, `rings`.
 `bg` (optionnel) : grand mot en contour à l'arrière-plan.
 Ne pas définir `theme` dans les scènes : le thème clair est le style de la chaîne.
+
+## 1b. Voix off (ElevenLabs)
+
+Chaque scène a une phrase parlée, champ `say` : ce que la voix dit pendant la scène.
+Elle reprend le texte à l'écran en phrase naturelle (« ×37 » s'écrit
+« trente-sept fois »), 1 ou 2 phrases courtes, pas plus de 15 mots.
+
+1. `account_get_usage` : vérifier qu'il reste assez de crédits
+   (`character_limit - character_count` ≥ nombre de caractères de tous les `say`).
+2. `creative_generate_speech` avec :
+   - `prompt` : tous les `say` dans l'ordre, séparés par une espace ;
+   - `voice_id` : `3Tp5mYhT9wrfnry9pzvV` (Hugo, voix FR) ;
+   - `model_id` : `eleven_multilingual_v2` ;
+   - `generations_count` : `1`. Ne jamais relancer l'appel pour réessayer (facturé deux fois).
+3. `creative_get_flow_run_status` jusqu'à `all_completed`. Télécharger le MP3 avec
+   `fallback_download_url` (hôte storage.googleapis.com) vers `voice/NNNN.mp3`.
+4. Le résultat contient `words` (début et fin de chaque mot, en secondes).
+   Pour chaque scène, écrire `"vo": [début du premier mot, fin du dernier mot]`
+   de sa phrase `say`. Ajouter `"voice": "../voice/NNNN.mp3"` au script.
+
+Le moteur place chaque phrase 0,6 s après le début de sa scène, allonge la scène
+si la phrase est longue et baisse la musique sous la voix.
+
+Si les crédits manquent ou si ElevenLabs échoue : ne pas mettre `voice` ni `vo`,
+rendre la vidéo sans voix, et le noter dans `history.json` (`"voice": "non : <raison>"`).
 
 ## 2. Vérifier le rendu
 
@@ -139,7 +165,7 @@ Ajouter une entrée à `history.json` :
   "video_url": "...", "scheduled_for": "...", "metricool": "ok | erreur ..." }
 ```
 
-Puis commit sur `main` (`scripts/NNNN.json` + `history.json`) et push.
+Puis commit sur `main` (`scripts/NNNN.json`, `voice/NNNN.mp3` et `history.json`) et push.
 Ne jamais committer `out/` sur `main`.
 
 ## En cas d'échec

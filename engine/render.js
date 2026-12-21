@@ -10,6 +10,9 @@ const { chromium } = require('playwright');
 
 const FPS = 30, W = 1920, H = 1080, SR = 44100;
 const BPM = 100, BEAT = 60 / BPM;
+// Voice-over: each scene's line starts VO_LEAD s after the cut (first scene: VO_LEAD0), and the scene
+// lasts at least until VO_TAIL s after the line ends.
+const VO_LEAD = 0.6, VO_LEAD0 = 0.5, VO_TAIL = 0.9;
 
 // Scene length = travel + reveal + reading time, snapped to whole beats so cuts land on the music.
 function timeline(script) {
@@ -19,7 +22,8 @@ function timeline(script) {
     const words = txt.split(/ +/).filter(Boolean).length;
     const extra = { swap: (s.options || []).length * 0.42 + 0.6, count: 1.4, strike: 1.3, stack: 0.4, split: 0.3 }[s.anim] || 0;
     const last = i === script.scenes.length - 1;
-    const raw = 2.0 + words * 0.32 + extra + (last ? 1.2 : 0);
+    let raw = 2.0 + words * 0.32 + extra + (last ? 1.2 : 0);
+    if (s.vo) raw = Math.max(raw, (i ? VO_LEAD : VO_LEAD0) + (s.vo[1] - s.vo[0]) + VO_TAIL + (last ? 1.2 : 0));
     const dur = Math.max(4, Math.round(raw / BEAT)) * BEAT;
     const out = { ...s, start: t, end: t + dur };
     t += dur;
@@ -29,9 +33,27 @@ function timeline(script) {
 }
 
 // ---------- music + sound design, all synthesized (royalty free) ----------
-function synthAudio(tl, events, seed) {
+// Decode the voice file and lay each scene's line (script.scenes[i].vo = [start, end] in the file) on the timeline.
+function voiceTrack(file, tl, n) {
+  const raw = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
+  const src = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
+  const V = new Float32Array(n);
+  tl.scenes.forEach((s, i) => {
+    if (!s.vo) return;
+    const a = Math.max(0, Math.floor((s.vo[0] - 0.04) * SR)), b = Math.min(src.length, Math.ceil((s.vo[1] + 0.12) * SR));
+    const at = Math.floor((s.start + (i ? VO_LEAD : VO_LEAD0)) * SR), fade = Math.floor(0.01 * SR);
+    for (let j = a; j < b; j++) {
+      const e = Math.min(1, (j - a) / fade, (b - j) / fade);
+      if (at + j - a < n) V[at + j - a] += src[j] * e;
+    }
+  });
+  return V;
+}
+
+function synthAudio(tl, events, seed, voiceFile) {
   const n = Math.ceil((tl.total + 0.3) * SR);
   const M = new Float32Array(n), FX = new Float32Array(n);
+  const V = voiceFile ? voiceTrack(voiceFile, tl, n) : null;
   let s = seed >>> 0;
   const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296) * 2 - 1;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -94,11 +116,19 @@ function synthAudio(tl, events, seed) {
   pcm.write('fmt ', 12); pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);
   pcm.writeUInt32LE(SR, 24); pcm.writeUInt32LE(SR * 4, 28); pcm.writeUInt16LE(4, 32); pcm.writeUInt16LE(16, 34);
   pcm.write('data', 36); pcm.writeUInt32LE(n * 4, 40);
+  // Ducking under the voice: smoothed envelope, music down to 30 %, FX to 60 %.
+  const vd = new Float32Array(n).fill(1);
+  if (V) {
+    let env = 0; const att = 1 - Math.exp(-1 / (0.03 * SR)), rel = 1 - Math.exp(-1 / (0.35 * SR));
+    const look = Math.floor(0.08 * SR);
+    for (let i = 0; i < n; i++) { const x = Math.abs(V[Math.min(n - 1, i + look)]) > 0.01 ? 1 : 0; env += (x - env) * (x > env ? att : rel); vd[i] = 1 - 0.7 * env; }
+  }
   const dl = Math.floor(0.011 * SR); // tiny Haas delay on FX for width
   for (let i = 0; i < n; i++) {
     const t = i / SR, fade = Math.max(0, Math.min(1, (tl.total - t) / 1.5, t / 0.02));
-    const m = M[i] * duck[i] * 0.9;
-    const l = Math.tanh((m + FX[i]) * 1.3) * fade, r = Math.tanh((m + (i >= dl ? FX[i - dl] : 0)) * 1.3) * fade;
+    const m = M[i] * duck[i] * 0.9 * vd[i], fxg = V ? 0.6 + 0.4 * vd[i] : 1, v = V ? V[i] * 1.15 : 0;
+    const lim = (x) => (V ? Math.tanh(x) : x);
+    const l = lim(Math.tanh((m + FX[i] * fxg) * 1.3) * (V ? 0.55 : 1) + v) * fade, r = lim(Math.tanh((m + (i >= dl ? FX[i - dl] : 0) * fxg) * 1.3) * (V ? 0.55 : 1) + v) * fade;
     pcm.writeInt16LE(Math.round(l * 0.88 * 32767), 44 + i * 4);
     pcm.writeInt16LE(Math.round(r * 0.88 * 32767), 46 + i * 4);
   }
@@ -151,7 +181,9 @@ async function main() {
   }
 
   const wav = path.join(tmp, 'audio.wav');
-  fs.writeFileSync(wav, synthAudio(tl, events, (script.number || 1) * 31 + 7));
+  const voiceFile = script.voice ? path.resolve(path.dirname(path.resolve(scriptPath)), script.voice) : null;
+  if (voiceFile && !fs.existsSync(voiceFile)) throw new Error('Voice file not found: ' + voiceFile);
+  fs.writeFileSync(wav, synthAudio(tl, events, (script.number || 1) * 31 + 7, voiceFile));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-i', wav, '-map', '0:v', '-map', '1:a',
