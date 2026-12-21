@@ -121,7 +121,7 @@ une durée hors de 10 à 90 s).
 node engine/render.js scripts/NNNN.json out/NNNN.mp4
 ```
 
-Compter environ 5 à 10 minutes. Vérifier avec `ffprobe` : 1920×1080, piste audio
+Compter environ 20 à 30 minutes (60 images/s) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1920×1080, 60 i/s, piste audio
 présente, durée cohérente.
 
 ## 4. Mettre la vidéo en ligne

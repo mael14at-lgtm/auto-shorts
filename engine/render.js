@@ -8,7 +8,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
-const FPS = 30, W = 1920, H = 1080, SR = 44100;
+const FPS = 60, W = 1920, H = 1080, SR = 44100;
 const BPM = 100, BEAT = 60 / BPM;
 // Voice-over: each scene's line starts VO_LEAD s after the cut (first scene: VO_LEAD0), and the scene
 // lasts at least until VO_TAIL s after the line ends.
@@ -203,4 +203,5 @@ async function main() {
   console.log(JSON.stringify({ out: outPath, duration: +tl.total.toFixed(2), frames }));
 }
 
-main().catch((e) => { console.error(e.message || e); process.exit(1); });
+module.exports = { timeline };
+if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
