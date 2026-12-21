@@ -146,7 +146,10 @@ Outil `createScheduledPost` du connecteur Metricool :
   moins de 15 minutes, prendre maintenant + 15 minutes.
 - `info` :
   - `autoPublish: true`, `draft: false`
-  - `text` : la `caption` du script
+  - `text` : la `caption` du script. Si la vidéo a une voix off ElevenLabs,
+    ajouter à la fin, sur une nouvelle ligne : `Voix : ElevenLabs (elevenlabs.io)`
+    (mention obligatoire avec le plan gratuit d'ElevenLabs). Ne pas l'ajouter si le
+    script contient déjà la mention.
   - `media` : [URL publique de l'étape 4]
   - `providers` : `instagram`, `tiktok`, `youtube`
   - `instagramData` : `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
