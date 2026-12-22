@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 // Render a 16:9 kinetic-typography motion-design video from a script JSON.
 // Usage: node engine/render.js <script.json> <out.mp4>
+//        node engine/render.js <script.json> <out.mp4> --audio    (rebuild only the sound of an existing render)
 //        node engine/render.js <script.json> <out.png> --stills   (contact sheet: 3 frames per scene, for QA)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn, execFileSync } = require('child_process');
+const { spawn, spawnSync, execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const FPS = 60, W = 1920, H = 1080, SR = 44100;
 const BPM = 100, BEAT = 60 / BPM;
 // Voice-over: each scene's line starts VO_LEAD s after the cut (first scene: VO_LEAD0), and the scene
 // lasts at least until VO_TAIL s after the line ends.
-const VO_LEAD = 0.6, VO_LEAD0 = 0.5, VO_TAIL = 0.9;
+const VO_LEAD = 0.6, VO_LEAD0 = 0.5, VO_TAIL = 0.9, VO_LUFS = -16.3;
 
 // Scene length = travel + reveal + reading time, snapped to whole beats so cuts land on the music.
 function timeline(script) {
@@ -35,7 +36,11 @@ function timeline(script) {
 // ---------- music + sound design, all synthesized (royalty free) ----------
 // Decode the voice file and lay each scene's line (script.scenes[i].vo = [start, end] in the file) on the timeline.
 function voiceTrack(file, tl, n) {
-  const raw = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
+  // ElevenLabs takes vary by several dB: bring every voice to the same loudness, with a limiter on the peaks.
+  const log = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  const lufs = parseFloat((log.match(/I:\s+(-?[\d.]+) LUFS/g) || ['']).pop().replace(/[^\d.-]/g, ''));
+  if (!(lufs > -60)) throw new Error('Voice file is silent or unreadable: ' + file);
+  const raw = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-af', `volume=${(VO_LUFS - lufs).toFixed(2)}dB,alimiter=limit=0.95:level=false`, '-f', 'f32le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
   const src = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
   const V = new Float32Array(n);
   tl.scenes.forEach((s, i) => {
@@ -184,21 +189,43 @@ async function main() {
   const voiceFile = script.voice ? path.resolve(path.dirname(path.resolve(scriptPath)), script.voice) : null;
   if (voiceFile && !fs.existsSync(voiceFile)) throw new Error('Voice file not found: ' + voiceFile);
   fs.writeFileSync(wav, synthAudio(tl, events, (script.number || 1) * 31 + 7, voiceFile));
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
-    '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-i', wav, '-map', '0:v', '-map', '1:a',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(FPS),
-    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const frames = Math.ceil(tl.total * FPS);
-  for (let f = 0; f < frames; f++) {
-    await page.evaluate((t) => window.render(t), f / FPS);
-    const jpg = await page.screenshot({ type: 'jpeg', quality: 93 });
-    if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
-    if (f % 300 === 0) console.log(`frame ${f}/${frames}`);
-  }
-  ff.stdin.end();
-  await new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
   await browser.close();
+  if (flag === '--audio') {
+    const mixed = path.join(tmp, 'out.mp4');
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', outPath, '-i', wav, '-map', '0:v', '-map', '1:a',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mixed]);
+    fs.copyFileSync(mixed, outPath);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log(JSON.stringify({ out: outPath, audio: 'rebuilt' }));
+    return;
+  }
+  // render(t) is pure, so the frames are split into contiguous parts rendered in parallel, then joined without re-encoding.
+  const frames = Math.ceil(tl.total * FPS), N = Math.max(1, Math.min(4, os.cpus().length));
+  let done = 0;
+  const parts = await Promise.all(Array.from({ length: N }, async (_, k) => {
+    const from = Math.floor(frames * k / N), to = Math.floor(frames * (k + 1) / N), part = path.join(tmp, `part${k}.mp4`);
+    const w = await openPage(script, tl);
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
+      '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(FPS), part], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const closed = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
+    closed.catch(() => {});
+    ff.stdin.on('error', () => {});
+    for (let f = from; f < to; f++) {
+      await w.page.evaluate((t) => window.render(t), f / FPS);
+      const jpg = await w.page.screenshot({ type: 'jpeg', quality: 93 });
+      if (!ff.stdin.write(jpg)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), closed]);
+      if (++done % 300 === 0) console.log(`frame ${done}/${frames}`);
+    }
+    ff.stdin.end();
+    await closed;
+    await w.browser.close();
+    return part;
+  }));
+  const list = path.join(tmp, 'parts.txt');
+  fs.writeFileSync(list, parts.map((f) => `file '${f}'`).join('\n'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', wav, '-map', '0:v', '-map', '1:a',
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath]);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(JSON.stringify({ out: outPath, duration: +tl.total.toFixed(2), frames }));
 }
