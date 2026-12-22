@@ -1,0 +1,22 @@
+{
+ "number": 2,
+ "theme": "attention et temps d'écran",
+ "scenes": [
+  { "anim": "slam", "text": "Tu ne cherchais *pas* cette vidéo.", "prop": "arrows",
+    "say": "Tu ne cherchais pas cette vidéo." },
+  { "anim": "split", "lines": ["C'est elle", "*qui t'a trouvé.*"], "prop": "rings",
+    "say": "C'est elle qui t'a trouvé." },
+  { "anim": "swap", "prefix": "Tu as pris ton téléphone pour", "options": ["l'heure", "un message", "la météo", "QUOI DÉJÀ ?"],
+    "say": "Tu as pris ton téléphone pour l'heure, un message, la météo… pour quoi, déjà ?" },
+  { "anim": "count", "value": 730, "suffix": " h", "label": "par an, à 2 h d'écran par jour.", "prop": "chart",
+    "say": "Deux heures par jour, ça fait sept cent trente heures par an." },
+  { "anim": "strike", "text": "Ce temps, tu le perds.", "strike": "perds.", "replace": "DONNES.",
+    "say": "Ce temps, tu ne le perds pas. Tu le donnes." },
+  { "anim": "stack", "lines": ["Maintenant,", "pose ton", "*téléphone.*"], "bg": "stop",
+    "say": "Alors maintenant, pose ton téléphone." },
+  { "anim": "rise", "text": "Mais abonne-toi *avant.*",
+    "say": "Mais abonne-toi avant." }
+ ],
+ "title": "Tu ne cherchais pas cette vidéo",
+ "caption": "Tu as pris ton téléphone pour quoi, déjà ? #focus #productivite #mindset #discipline #habitudes"
+}
