@@ -367,7 +367,8 @@ function holdCam(i, lt) {
       }
     }
   } else {
-    zoom = 1 + 0.12 * eio(lt / d); ox = dir * 80 * eio(lt / d); rot = dir * 0.03 * eio(lt / d);
+    const m = isWorld(s) ? 0.5 : 1;
+    zoom = 1 + 0.12 * m * eio(lt / d); ox = dir * 80 * m * eio(lt / d); rot = dir * 0.03 * m * eio(lt / d);
   }
   const c = Math.cos(P.rot), sn = Math.sin(P.rot);
   return { cx: P.x + ox * c - oy * sn, cy: P.y + ox * sn + oy * c, rot: P.rot + rot, zoom: zoom * (s.zoom || 1) };
@@ -385,7 +386,10 @@ function camera(t) {
   const s = D.scenes[i], lt = t - s.start;
   let { cx, cy, rot, zoom } = smoothCam(i, lt);
   let blur = 0, flash = 0, uT = 1;
-  if (i > 0 && lt < TR) { // travel from the previous scene, style varies per cut
+  if (i > 0 && lt < TR && CUTS[s.cut]) { // graphic cut: swap scenes while the frame is covered
+    uT = lt < TR / 2 ? 0 : 1;
+    if (!uT) ({ cx, cy, rot, zoom } = smoothCam(i - 1, D.scenes[i - 1].end - D.scenes[i - 1].start));
+  } else if (i > 0 && lt < TR) { // travel from the previous scene, style varies per cut
     const q = smoothCam(i - 1, D.scenes[i - 1].end - D.scenes[i - 1].start);
     const u = eio(lt / TR); uT = u; const w = Math.sin(Math.PI * clamp(lt / TR)) ** 2, type = TRANS[(i + (D.seed || 0)) % TRANS.length];
     cx = lerp(q.cx, cx, u); cy = lerp(q.cy, cy, u); rot = lerp(q.rot, rot, u); zoom = lerp(q.zoom, zoom, u);
@@ -404,6 +408,7 @@ function camera(t) {
 }
 
 // ---------- background ----------
+const isWorld = (s) => !!(ANIMS[s.anim] && ANIMS[s.anim].world); // illustrated scenes (scenes.js) bring their own setting
 function background(cam, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   const T = themeOf(cam.i), Tp = cam.i > 0 ? themeOf(cam.i - 1) : T;
@@ -420,6 +425,8 @@ function background(cam, t) {
   const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, 1200);
   g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const S = D.scenes[cam.u < 0.5 && cam.i > 0 ? cam.i - 1 : cam.i], bd = S.backdrop || (isWorld(S) ? 'none' : 'dots');
+  if (bd !== 'dots') { BACKDROPS[bd](t, cam, Math.abs(2 * cam.u - 1)); return; }
   // parallax dot grid (moves at 40% of camera)
   const sp = 64, px = cam.cx * 0.4, py = cam.cy * 0.4;
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-cam.rot * 0.5); ctx.scale(cam.zoom * 0.9, cam.zoom * 0.9);
@@ -456,9 +463,11 @@ function drawScene(i, t, cam) {
   applyTheme(themeOf(i));
   ctx.save();
   ctx.translate(P.x, P.y); ctx.rotate(P.rot);
-  bigBgWord(s, lt, cam, P);
-  if (s.prop && PROPS[s.prop]) PROPS[s.prop](lt, k);
-  decor((D.seed || 1) * 100 + i, lt, k);
+  if (!isWorld(s)) {
+    bigBgWord(s, lt, cam, P);
+    if (s.prop && PROPS[s.prop]) PROPS[s.prop](lt, k);
+    decor((D.seed || 1) * 100 + i, lt, k);
+  }
   ctx.globalAlpha = 1;
   (ANIMS[s.anim] || ANIMS.slam)(s, lt, d, null);
   ctx.restore();
@@ -468,6 +477,10 @@ window.setup = (data) => {
   if (data.palette && !PALETTES[data.palette]) throw new Error(`Unknown palette: ${data.palette}. Allowed: ${Object.keys(PALETTES).join(', ')}`);
   AUTO_THEMES = PALETTES[data.palette || 'creme'];
   D = data; BASE_ACC = data.accent || BASE_ACC; ACC = BASE_ACC;
+  for (const s of D.scenes) {
+    if (s.cut && !window.CUT_NAMES.includes(s.cut)) throw new Error(`Unknown cut: ${s.cut}. Allowed: ${window.CUT_NAMES.join(', ')}`);
+    if (s.backdrop && !window.BACKDROP_NAMES.includes(s.backdrop)) throw new Error(`Unknown backdrop: ${s.backdrop}. Allowed: ${window.BACKDROP_NAMES.join(', ')}`);
+  }
   buildWorld(); makeGrain();
   // collect audio cues by letting each anim report its timings once
   EVENTS.length = 0;
@@ -481,7 +494,6 @@ window.setup = (data) => {
   FOCUS.forEach((F) => F.sort((a, b) => a.t - b.t));
   return { events: EVENTS, anims: ANIM_NAMES, props: Object.keys(PROPS) };
 };
-window.ANIM_NAMES = ANIM_NAMES;
 
 window.render = (t) => {
   const cam = camera(t);
@@ -505,6 +517,8 @@ window.render = (t) => {
     ctx.beginPath(); ctx.arc(px + Math.sin(t + q) * 20, py + Math.cos(t * 0.7 + q) * 20, rad * (big ? 2 : 1), 0, 7); ctx.fill();
   }
   ctx.restore(); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  const SC = D.scenes[cam.i], ltc = t - SC.start;
+  if (cam.i > 0 && ltc < TR && CUTS[SC.cut]) { ctx.save(); CUTS[SC.cut](ltc / TR, neonCols()); ctx.restore(); }
   if (cam.flash > 0.005) { ctx.fillStyle = `rgba(255,255,255,${cam.flash.toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
   // vignette
   const v = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250);
@@ -515,11 +529,12 @@ window.render = (t) => {
   ctx.drawImage(GRAIN[Math.floor(t * 24) % 4], 0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   // handle + progress
-  ctx.font = '700 30px Bld'; ctx.fillStyle = FG; ctx.globalAlpha = 0.55; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.font = '700 30px Bld'; ctx.fillStyle = (ANIMS[D.scenes[cam.u < 0.5 && cam.i > 0 ? cam.i - 1 : cam.i].anim] || {}).flood ? ON : FG; ctx.globalAlpha = 0.55; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillText(D.handle || '@briwald', 60, 50); ctx.globalAlpha = 1;
   ctx.fillStyle = `rgba(${INK},0.15)`; ctx.fillRect(0, H - 8, W, 8);
   ctx.fillStyle = ACC; ctx.fillRect(0, H - 8, W * (t / D.total), 8);
 };
 </script>
+<script src="scenes.js"></script>
 </body>
 </html>

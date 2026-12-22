@@ -19,9 +19,10 @@ const VO_LEAD = 0.6, VO_LEAD0 = 0.5, VO_TAIL = 0.9, VO_LUFS = -16.3;
 function timeline(script) {
   let t = 0;
   const scenes = script.scenes.map((s, i) => {
-    const txt = [s.text, s.prefix, s.label, ...(s.lines || [])].filter(Boolean).join(' ');
+    const txt = [s.text, s.prefix, s.label, s.lead, s.from, s.to, ...(s.lines || [])].filter(Boolean).join(' ');
     const words = txt.split(/ +/).filter(Boolean).length;
-    const extra = { swap: (s.options || []).length * 0.42 + 0.6, count: 1.4, strike: 1.3, stack: 0.4, split: 0.3 }[s.anim] || 0;
+    const extra = { swap: (s.options || []).length * 0.42 + 0.6, count: 1.4, strike: 1.3, stack: 0.4, split: 0.3,
+      eyes: 1.4, sign: 1.4, bubbles: 2.2, crowd: 1.0, dust: 2.8, panels: 1.8, button: 0.6 }[s.anim] || 0;
     const last = i === script.scenes.length - 1;
     let raw = 2.0 + words * 0.32 + extra + (last ? 1.2 : 0);
     if (s.vo) raw = Math.max(raw, (i ? VO_LEAD : VO_LEAD0) + (s.vo[1] - s.vo[0]) + VO_TAIL + (last ? 1.2 : 0));

@@ -3,20 +3,67 @@
  "theme": "peur du regard des autres",
  "palette": "neon",
  "scenes": [
-  { "anim": "slam", "text": "Personne ne te *regarde.*", "prop": "rings",
-    "say": "Personne ne te regarde." },
-  { "anim": "split", "lines": ["Et c'est", "*une bonne nouvelle.*"], "prop": "arrows",
-    "say": "Et c'est une très bonne nouvelle." },
-  { "anim": "swap", "prefix": "Tu as peur pour", "options": ["ta voix", "ton image", "tes idées", "RIEN"], "bg": "peur",
-    "say": "Tu as peur pour ta voix, ton image, tes idées… pour rien." },
-  { "anim": "slam", "text": "La dernière gaffe d'un inconnu, tu t'en *souviens* ?",
-    "say": "Mais la dernière gaffe d'un inconnu, tu t'en souviens ?" },
-  { "anim": "strike", "text": "Ils vont juger ta gaffe.", "strike": "juger", "replace": "OUBLIER",
-    "say": "Eux non plus. Ta gaffe, ils ne vont pas la juger. Ils vont l'oublier." },
-  { "anim": "stack", "lines": ["Parle.", "Lance-toi.", "*Essaie.*"], "bg": "ose",
-    "say": "Alors parle. Lance-toi. Essaie." },
-  { "anim": "rise", "text": "Et abonne-toi : personne ne *regarde.*",
-    "say": "Et abonne-toi : personne ne regarde." }
+  {
+   "anim": "eyes",
+   "text": "Personne ne te *regarde.*",
+   "say": "Personne ne te regarde."
+  },
+  {
+   "anim": "sign",
+   "cut": "iris",
+   "lead": "Et c'est",
+   "lines": [
+    "une bonne",
+    "nouvelle"
+   ],
+   "say": "Et c'est une très bonne nouvelle."
+  },
+  {
+   "anim": "bubbles",
+   "backdrop": "waves",
+   "prefix": "Tu as peur pour",
+   "options": [
+    "ta voix ?",
+    "ton image ?",
+    "tes idées ?",
+    "RIEN."
+   ],
+   "say": "Tu as peur pour ta voix, ton image, tes idées… pour rien."
+  },
+  {
+   "anim": "crowd",
+   "cut": "bars",
+   "text": "La dernière gaffe d'un inconnu, tu t'en *souviens* ?",
+   "say": "Mais la dernière gaffe d'un inconnu, tu t'en souviens ?"
+  },
+  {
+   "anim": "dust",
+   "from": "Ta gaffe",
+   "to": "OUBLIÉE.",
+   "say": "Eux non plus. Ta gaffe, ils ne vont pas la juger. Ils vont l'oublier."
+  },
+  {
+   "anim": "panels",
+   "cut": "sweep",
+   "lines": [
+    "Parle",
+    "Lance-toi",
+    "Essaie"
+   ],
+   "icons": [
+    "talk",
+    "up",
+    "check"
+   ],
+   "say": "Alors parle. Lance-toi. Essaie."
+  },
+  {
+   "anim": "button",
+   "cut": "iris",
+   "backdrop": "floor",
+   "text": "Et abonne-toi : personne ne *regarde.*",
+   "say": "Et abonne-toi : personne ne regarde."
+  }
  ],
  "title": "Personne ne te regarde (et c'est une bonne nouvelle)",
  "caption": "La dernière gaffe d'un inconnu, tu t'en souviens ? Eux non plus. #confianceensoi #mindset #oser #motivation #developpementpersonnel"

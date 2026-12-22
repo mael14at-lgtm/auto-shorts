@@ -86,6 +86,30 @@ en français.
 | `count`  | `value`, `prefix`, `suffix`, `label`   | chiffre qui roule |
 | `strike` | `text`, `strike` (mot exact du texte), `replace` | mot barré puis remplacé |
 
+Scènes illustrées (`engine/scenes.js`), à préférer aux animations de texte ci-dessus :
+
+| `anim`    | champs                                      | effet |
+|-----------|---------------------------------------------|-------|
+| `eyes`    | `text`                                      | mur d'yeux qui fixent, puis se ferment |
+| `sign`    | `lead`, `lines` (1 ou 2)                    | enseigne au néon qui s'allume sur un mur de briques |
+| `bubbles` | `prefix`, `options` (3 ou 4, chute en dernier) | bulles de dialogue qui éclatent, il reste la chute |
+| `crowd`   | `text`                                      | foule, une personne trébuche puis se fond dans la masse |
+| `dust`    | `from`, `to`, `label` (optionnel)           | un mot tombe en particules qui en forment un autre |
+| `panels`  | `lines` (3), `icons` (3 : `talk`, `up`, `check`, `bolt`) | trois panneaux de couleur avec pictogramme |
+| `button`  | `text`, `button` (2 textes, optionnel)      | un curseur clique sur « S'abonner » |
+
+`cut` (optionnel, transition d'entrée) : `bars`, `sweep`, `iris`, ou `travel` (par défaut).
+`backdrop` (optionnel) : `dots`, `waves`, `floor`, `none`.
+
+**Règle de variété (demande de l'utilisateur : ne pas revoir toujours les mêmes images).**
+- Lire les `anim` des deux derniers scripts de `scripts/`. Au plus 2 scènes de la vidéo du jour
+  peuvent reprendre une `anim` de la veille, et jamais à la même place.
+- Chaque vidéo contient au moins 2 scènes illustrées nouvelles, dessinées pour son sujet et
+  ajoutées à `engine/scenes.js` (objets, personnages, lieux, pas seulement du texte), et au
+  tableau ci-dessus. Ajouter leur durée dans `extra` de `engine/render.js`.
+- Une même vidéo n'utilise jamais deux fois la même `anim`, et utilise au moins 2 `cut` différents.
+- Vérifier les nouvelles scènes avec `--stills` avant le rendu.
+
 `prop` (optionnel, décor animé derrière le texte) : `coins`, `chart`, `arrows`, `rings`.
 `bg` (optionnel) : grand mot en contour à l'arrière-plan.
 Ne pas définir `theme` dans les scènes : les couleurs viennent de `palette`, au premier
