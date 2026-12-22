@@ -159,7 +159,7 @@ une durée hors de 10 à 90 s).
 node engine/render.js scripts/NNNN.json out/NNNN.mp4
 ```
 
-Compter environ 8 à 10 minutes (60 images/s, rendu en 4 parties parallèles) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1920×1080, 60 i/s, piste audio
+Compter environ 15 minutes (60 images/s, rendu en 4 parties parallèles) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1920×1080, 60 i/s, piste audio
 présente, durée cohérente. Vérifier aussi le volume (`ebur128`) : entre −17 et −13 LUFS.
 Pour refaire seulement le son d'une vidéo déjà rendue : ajouter `--audio` à la commande.
 

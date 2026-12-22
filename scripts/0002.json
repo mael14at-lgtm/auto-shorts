@@ -6,7 +6,11 @@
   {
    "anim": "eyes",
    "text": "Personne ne te *regarde.*",
-   "say": "Personne ne te regarde."
+   "say": "Personne ne te regarde.",
+   "vo": [
+    0,
+    1.428
+   ]
   },
   {
    "anim": "sign",
@@ -16,7 +20,11 @@
     "une bonne",
     "nouvelle"
    ],
-   "say": "Et c'est une très bonne nouvelle."
+   "say": "Et c'est une très bonne nouvelle.",
+   "vo": [
+    1.637,
+    3.181
+   ]
   },
   {
    "anim": "bubbles",
@@ -28,19 +36,31 @@
     "tes idées ?",
     "RIEN."
    ],
-   "say": "Tu as peur pour ta voix, ton image, tes idées… pour rien."
+   "say": "Tu as peur pour ta voix, ton image, tes idées… pour rien.",
+   "vo": [
+    3.309,
+    7.372
+   ]
   },
   {
    "anim": "crowd",
    "cut": "bars",
    "text": "La dernière gaffe d'un inconnu, tu t'en *souviens* ?",
-   "say": "Mais la dernière gaffe d'un inconnu, tu t'en souviens ?"
+   "say": "Mais la dernière gaffe d'un inconnu, tu t'en souviens ?",
+   "vo": [
+    7.546,
+    10.101
+   ]
   },
   {
    "anim": "dust",
    "from": "Ta gaffe",
    "to": "OUBLIÉE.",
-   "say": "Eux non plus. Ta gaffe, ils ne vont pas la juger. Ils vont l'oublier."
+   "say": "Eux non plus. Ta gaffe, ils ne vont pas la juger. Ils vont l'oublier.",
+   "vo": [
+    10.252,
+    14.385
+   ]
   },
   {
    "anim": "panels",
@@ -55,16 +75,25 @@
     "up",
     "check"
    ],
-   "say": "Alors parle. Lance-toi. Essaie."
+   "say": "Alors parle. Lance-toi. Essaie.",
+   "vo": [
+    14.559,
+    16.963
+   ]
   },
   {
    "anim": "button",
    "cut": "iris",
    "backdrop": "floor",
    "text": "Et abonne-toi : personne ne *regarde.*",
-   "say": "Et abonne-toi : personne ne regarde."
+   "say": "Et abonne-toi : personne ne regarde.",
+   "vo": [
+    17.09,
+    19.227
+   ]
   }
  ],
  "title": "Personne ne te regarde (et c'est une bonne nouvelle)",
- "caption": "La dernière gaffe d'un inconnu, tu t'en souviens ? Eux non plus. #confianceensoi #mindset #oser #motivation #developpementpersonnel"
+ "caption": "La dernière gaffe d'un inconnu, tu t'en souviens ? Eux non plus. #confianceensoi #mindset #oser #motivation #developpementpersonnel",
+ "voice": "../voice/0002.mp3"
 }

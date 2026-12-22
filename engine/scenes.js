@@ -93,7 +93,7 @@ function eye(x, y, w, open, lx, ly, col) {
 }
 ANIMS.eyes = (s, lt, d, cue) => {
   const L = s.__L || (s.__L = layout(s.text, 1350, [180, 165, 150, 130, 112], 2));
-  const tT = 1.0, tC = Math.max(2.4, d * 0.56);
+  const tT = 0.8, tC = Math.max(2.4, d * 0.56);
   if (cue) { for (let i = 0; i < 7; i++) cue(0.15 + i * 0.09, 'pop'); cue(tT, 'impact'); for (let i = 0; i < 8; i++) cue(tC + i * 0.1, 'tick'); cue(tC + 0.9, 'impact'); }
   const r = rng(12);
   for (let c = 0; c < 11; c++) for (let q = 0; q < 7; q++) {
