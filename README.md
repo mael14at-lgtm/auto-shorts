@@ -1,6 +1,6 @@
 # auto-shorts
 
-Création et publication automatiques d'une vidéo par jour (motion design, typographie animée, 16:9).
+Création et publication automatiques d'une vidéo par jour (motion design, typographie animée, vertical 9:16).
 
 - `engine/` : moteur de rendu (page HTML animée capturée par Playwright, encodée par ffmpeg).
   La musique et les effets sonores sont générés par le code : aucun son sous droits.

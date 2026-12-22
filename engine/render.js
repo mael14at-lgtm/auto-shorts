@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Render a 16:9 kinetic-typography motion-design video from a script JSON.
+// Render a 9:16 (1080x1920) kinetic-typography motion-design video from a script JSON.
 // Usage: node engine/render.js <script.json> <out.mp4>
 //        node engine/render.js <script.json> <out.mp4> --audio    (rebuild only the sound of an existing render)
-//        node engine/render.js <script.json> <out.png> --stills   (contact sheet: 3 frames per scene, for QA)
+//        node engine/render.js <script.json> <out.png> --stills   (contact sheet: 7 frames per scene, for QA)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn, spawnSync, execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
-const FPS = 60, W = 1920, H = 1080, SR = 44100;
+const FPS = 60, W = 1080, H = 1920, SR = 44100;
 const BPM = 100, BEAT = 60 / BPM;
 // Voice-over: each scene's line starts VO_LEAD s after the cut (first scene: VO_LEAD0), and the scene
 // lasts at least until VO_TAIL s after the line ends.
@@ -169,13 +169,13 @@ async function main() {
     const rows = [];
     for (const [i, s] of tl.scenes.entries()) {
       const files = [];
-      for (const f of [0.15, 0.45, 0.85]) {
+      for (const f of [0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 0.97]) {
         await page.evaluate((t) => window.render(t), s.start + (s.end - s.start) * f);
         const p = path.join(tmp, `s${i}_${f}.png`); await page.screenshot({ path: p }); files.push(p);
       }
       const row = path.join(tmp, `row${i}.png`);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex',
-        files.map((_, j) => `[${j}]scale=480:-1[v${j}]`).join(';') + ';' + files.map((_, j) => `[v${j}]`).join('') + `hstack=${files.length}`, '-frames:v', '1', '-update', '1', row]);
+        files.map((_, j) => `[${j}]scale=270:-1[v${j}]`).join(';') + ';' + files.map((_, j) => `[v${j}]`).join('') + `hstack=${files.length}`, '-frames:v', '1', '-update', '1', row]);
       rows.push(row);
     }
     await browser.close();
@@ -194,7 +194,7 @@ async function main() {
   if (flag === '--audio') {
     const mixed = path.join(tmp, 'out.mp4');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', outPath, '-i', wav, '-map', '0:v', '-map', '1:a',
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mixed]);
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', mixed]);
     fs.copyFileSync(mixed, outPath);
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(JSON.stringify({ out: outPath, audio: 'rebuilt' }));
@@ -208,13 +208,13 @@ async function main() {
     const w = await openPage(script, tl);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
       '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(FPS), part], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), part], { stdio: ['pipe', 'inherit', 'inherit'] });
     const closed = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
     closed.catch(() => {});
     ff.stdin.on('error', () => {});
     for (let f = from; f < to; f++) {
       await w.page.evaluate((t) => window.render(t), f / FPS);
-      const jpg = await w.page.screenshot({ type: 'jpeg', quality: 93 });
+      const jpg = await w.page.screenshot({ type: 'jpeg', quality: 96 });
       if (!ff.stdin.write(jpg)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), closed]);
       if (++done % 300 === 0) console.log(`frame ${done}/${frames}`);
     }
@@ -226,7 +226,7 @@ async function main() {
   const list = path.join(tmp, 'parts.txt');
   fs.writeFileSync(list, parts.map((f) => `file '${f}'`).join('\n'));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', wav, '-map', '0:v', '-map', '1:a',
-    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath]);
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', outPath]);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(JSON.stringify({ out: outPath, duration: +tl.total.toFixed(2), frames }));
 }

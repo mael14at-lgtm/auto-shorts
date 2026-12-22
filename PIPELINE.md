@@ -51,6 +51,8 @@ en français.
 - Jamais deux fois la même animation d'affilée. Utiliser au moins 5 animations
   différentes.
 - Mots mis en avant entre astérisques : `*argent*`. 1 ou 2 par scène, maximum.
+- Format vertical 9:16 : écrire court. Lignes de `split` : 18 caractères maximum ; lignes de `stack` et
+  options de `swap` : 11 caractères maximum. Au-delà, le moteur réduit la taille du texte.
 - Durée totale visée : 25 à 40 s (le moteur calcule la durée de chaque scène).
 
 **Format** (exemple complet : `examples/exemple.json`)
@@ -105,7 +107,7 @@ Scènes illustrées (`engine/scenes.js`), à préférer aux animations de texte 
 - Lire les `anim` des deux derniers scripts de `scripts/`. Au plus 2 scènes de la vidéo du jour
   peuvent reprendre une `anim` de la veille, et jamais à la même place.
 - Chaque vidéo contient au moins 2 scènes illustrées nouvelles, dessinées pour son sujet et
-  ajoutées à `engine/scenes.js` (objets, personnages, lieux, pas seulement du texte), et au
+  ajoutées à `engine/scenes.js` en vertical (1080×1920, zones sûres en tête du fichier) (objets, personnages, lieux, pas seulement du texte), et au
   tableau ci-dessus. Ajouter leur durée dans `extra` de `engine/render.js`.
 - Une même vidéo n'utilise jamais deux fois la même `anim`, et utilise au moins 2 `cut` différents.
 - Vérifier les nouvelles scènes avec `--stills` avant le rendu.
@@ -148,7 +150,7 @@ rendre la vidéo sans voix, et le noter dans `history.json` (`"voice": "non : <r
 node engine/render.js scripts/NNNN.json /tmp/stills.png --stills
 ```
 
-Ouvrir l'image (une ligne par scène, 3 instants). Corriger le script si un texte
+Ouvrir l'image (une ligne par scène, 7 instants). Corriger le script si un texte
 déborde, se chevauche ou est illisible, puis recommencer.
 Le rendu doit réussir sans erreur (le moteur refuse une animation inconnue et
 une durée hors de 10 à 90 s).
@@ -159,7 +161,7 @@ une durée hors de 10 à 90 s).
 node engine/render.js scripts/NNNN.json out/NNNN.mp4
 ```
 
-Compter environ 15 minutes (60 images/s, rendu en 4 parties parallèles) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1920×1080, 60 i/s, piste audio
+Compter environ 15 minutes (60 images/s, rendu en 4 parties parallèles) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1080×1920 (vertical), 60 i/s, piste audio
 présente, durée cohérente. Vérifier aussi le volume (`ebur128`) : entre −17 et −13 LUFS.
 Pour refaire seulement le son d'une vidéo déjà rendue : ajouter `--audio` à la commande.
 
@@ -193,7 +195,9 @@ Outil `createScheduledPost` du connecteur Metricool :
   - `providers` : `instagram`, `tiktok`, `youtube`
   - `instagramData` : `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
   - `tiktokData` : `{"privacyOption": "PUBLIC_TO_EVERYONE", "title": <title>, "isAigc": true}`
-  - `youtubeData` : `{"title": <title>, "type": "video", "privacy": "public", "madeForKids": false, "category": "EDUCATION", "tags": [3 à 6 mots-clés]}`
+  - `youtubeData` : `{"title": <title>, "type": "short", "privacy": "public", "madeForKids": false, "category": "EDUCATION", "tags": [3 à 6 mots-clés]}`
+  - Toujours `"type": "short"` pour YouTube : la chaîne ne publie que des Shorts, jamais de vidéo
+    normale (demande de l'utilisateur du 22/12/2026).
   - `publicationDate` : `{"dateTime": "...", "timezone": "Europe/Zurich"}`
 
 Si un réseau refuse, publier sur les autres et noter l'erreur dans `history.json`.

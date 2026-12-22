@@ -6,17 +6,17 @@
   @font-face { font-family: "Blk"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
   @font-face { font-family: "Bld"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; }
   @font-face { font-family: "Txt"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
-  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0c0c0d; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c0c0d; }
   canvas { display: block; }
 </style>
 </head>
 <body>
-<canvas id="cv" width="1920" height="1080"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
 <script>
-// Kinetic-typography motion-design renderer, 16:9.
+// Kinetic-typography motion-design renderer, 9:16.
 // Scenes live at positions in a 2D world; a virtual camera travels between them.
 // render(t) is pure: same t -> same frame.
-const W = 1920, H = 1080;
+const W = 1080, H = 1920;
 const ctx = document.getElementById('cv').getContext('2d');
 const TR = 1.1;            // camera travel time between scenes (s)
 let D, ACC = '#D4FF3A', BG = '#0c0c0d', FG = '#F4F2EC', ON = '#0c0c0d', INK = '255,255,255';
@@ -65,7 +65,8 @@ const norm = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}%]/gu, '');
 
 // ---------- text layout ----------
 // "*mot*" marks an accent word.
-function tokens(text) { return text.split(/ +/).filter(Boolean).map((w) => ({ w: w.replace(/\*/g, ''), acc: /\*/.test(w) })); }
+// French punctuation stays glued to its word, so "?" never lands alone on a line.
+function tokens(text) { return text.replace(/ +([?!:;»])/g, '\u00a0$1').split(/ +/).filter(Boolean).map((w) => ({ w: w.replace(/\*/g, ''), acc: /\*/.test(w) })); }
 function layout(text, maxW, sizes, maxLines = 3, font = 'Blk', weight = 900) {
   const toks = tokens(text);
   for (const size of sizes) {
@@ -76,7 +77,7 @@ function layout(text, maxW, sizes, maxLines = 3, font = 'Blk', weight = 900) {
       if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
       lines[lines.length - 1].push({ ...tk, width: ww }); lw += ww + sp;
     });
-    if (lines.length <= maxLines || size === sizes[sizes.length - 1]) {
+    if ((lines.length <= maxLines && lines.every((ln) => ln.every((o) => o.width <= maxW))) || size === sizes[sizes.length - 1]) {
       const lh = size * 1.02, out = [];
       let idx = 0;
       lines.forEach((ln, li) => {
@@ -105,7 +106,7 @@ function shape(type, x, y, s, rot, color, a) {
 function decor(seed, lt, k) {
   const r = rng(seed);
   for (let i = 0; i < 9; i++) {
-    const ang = r() * Math.PI * 2, rx = 640 + r() * 240, ry = 330 + r() * 120;
+    const ang = r() * Math.PI * 2, rx = 380 + r() * 110, ry = 520 + r() * 260;
     const x = Math.cos(ang) * rx, y = Math.sin(ang) * ry, s = 10 + r() * 22, type = Math.floor(r() * 6);
     const t0 = 0.15 + r() * 0.9, p = eoBack((lt - t0) / 0.4, 3);
     const col = r() < 0.4 ? ACC : FG;
@@ -122,7 +123,7 @@ function coin(x, y, r, spin, a = 1) {
 }
 const PROPS = {
   chart(lt, k) {
-    const pts = [[-760, 300], [-520, 220], [-380, 260], [-140, 90], [40, 150], [300, -60], [470, 0], [760, -300]];
+    const pts = [[-480, 620], [-330, 480], [-240, 540], [-90, 300], [30, 380], [190, 20], [300, 110], [480, -520]];
     const p = eoExpo((lt - 0.2) / 1.6), n = (pts.length - 1) * p;
     ctx.save(); ctx.globalAlpha = 0.28; ctx.strokeStyle = ACC; ctx.lineWidth = 14; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(...pts[0]);
@@ -132,7 +133,7 @@ const PROPS = {
   coins(lt, k) {
     const r = rng(77);
     for (let i = 0; i < 18; i++) {
-      const x = -900 + r() * 1800, sp = 260 + r() * 300, y = -700 + ((r() * 1400 + lt * sp) % 1400);
+      const x = -520 + r() * 1040, sp = 260 + r() * 300, y = -1150 + ((r() * 2300 + lt * sp) % 2300);
       coin(x, y, 22 + r() * 26, lt * (2 + r() * 4) + i, 0.35);
     }
   },
@@ -140,14 +141,14 @@ const PROPS = {
     const r = rng(91);
     ctx.save(); ctx.strokeStyle = ACC; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (let i = 0; i < 10; i++) {
-      const x = -880 + i * 195 + r() * 40, sp = 300 + r() * 400, y = 700 - ((r() * 1400 + lt * sp) % 1400);
+      const x = -500 + i * 110 + r() * 30, sp = 300 + r() * 400, y = 1150 - ((r() * 2300 + lt * sp) % 2300);
       ctx.globalAlpha = 0.22; ctx.beginPath(); ctx.moveTo(x, y + 60); ctx.lineTo(x, y - 60); ctx.moveTo(x - 30, y - 30); ctx.lineTo(x, y - 60); ctx.lineTo(x + 30, y - 30); ctx.stroke();
     }
     ctx.restore();
   },
   rings(lt, k) {
     ctx.save(); ctx.strokeStyle = ACC; ctx.lineWidth = 6;
-    for (let i = 0; i < 5; i++) { const ph = ((lt * 0.6 + i / 5) % 1); ctx.globalAlpha = 0.3 * (1 - ph); ctx.beginPath(); ctx.arc(0, 0, 200 + ph * 900, 0, 7); ctx.stroke(); }
+    for (let i = 0; i < 5; i++) { const ph = ((lt * 0.6 + i / 5) % 1); ctx.globalAlpha = 0.3 * (1 - ph); ctx.beginPath(); ctx.arc(0, 0, 200 + ph * 1100, 0, 7); ctx.stroke(); }
     ctx.restore();
   },
 };
@@ -170,7 +171,7 @@ function accentBar(o, L, p) { // marker box behind an accent word
 const ANIMS = {
   // Words slam in one after another with overshoot.
   slam(s, lt, d, cue) {
-    const L = s.__L || (s.__L = layout(s.text, 1500, [190, 170, 150, 130, 112, 96, 84]));
+    const L = s.__L || (s.__L = layout(s.text, 840, [190, 176, 164, 152, 140, 128, 112, 96, 84], 4));
     const n = L.words.length, gap = Math.min(0.3, (d * 0.42) / n), t0 = TR * 0.6;
     if (cue) L.words.forEach((o, i) => cue(t0 + i * gap, 'impact', o.x + o.width / 2, o.y));
     setFont(L);
@@ -184,7 +185,7 @@ const ANIMS = {
   },
   // Letters rise from a mask, line by line.
   rise(s, lt, d, cue) {
-    const L = s.__L || (s.__L = layout(s.text, 1500, [180, 160, 140, 120, 104, 90, 80]));
+    const L = s.__L || (s.__L = layout(s.text, 840, [180, 166, 152, 140, 128, 116, 104, 90, 80], 4));
     const t0 = TR * 0.6, cd = Math.min(0.03, (d * 0.4) / s.text.length);
     const markT = t0 + s.text.length * cd + 0.15;
     if (cue) {
@@ -212,14 +213,14 @@ const ANIMS = {
   // Lines fly in from alternate sides and keep drifting.
   split(s, lt, d, cue) {
     const parts = s.lines || s.text.split(' / ');
-    const Ls = s.__Ls || (s.__Ls = parts.map((t) => layout(t, 1600, [170, 150, 130, 112, 96], 1)));
+    const Ls = s.__Ls || (s.__Ls = parts.map((t) => layout(t, 820, [170, 150, 138, 126, 116, 106, 96, 84, 74, 66], 1)));
     const t0 = TR * 0.5, gap = 0.22, n = Ls.length;
     Ls.forEach((L, i) => {
       const y = (i - (n - 1) / 2) * L.size * 1.15;
       if (cue) cue(t0 + i * gap, 'swish', 0, y);
       const dir = i % 2 ? 1 : -1, p = eo((lt - t0 - i * gap) / 1.0);
       if (p <= 0) return;
-      const dx = dir * ((1 - p) * 1700 + lt * 22);
+      const dx = dir * ((1 - p) * 1700 + lt * 5);
       setFont(L);
       const hasAcc = L.words.some((o) => o.acc);
       if (hasAcc) { // full-line accent box sweeping in
@@ -234,7 +235,7 @@ const ANIMS = {
   // Huge stacked lines, alternating solid / outline, sliding in opposite directions.
   stack(s, lt, d, cue) {
     const parts = s.lines || s.text.split(' / ');
-    const size = Math.min(210, 820 / parts.length);
+    ctx.font = '900 100px Blk'; const size = Math.min(230, 86000 / Math.max(...parts.map((q) => ctx.measureText(q.replace(/\*/g, '')).width)));
     const t0 = TR * 0.5, n = parts.length;
     ctx.font = `900 ${size}px Blk`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     parts.forEach((txt, i) => {
@@ -243,7 +244,7 @@ const ANIMS = {
       if (cue) cue(t0 + i * 0.35, 'impact', 0, y);
       const dir = i % 2 ? 1 : -1, p = eo((lt - t0 - i * 0.35) / 0.95);
       if (p <= 0) return;
-      const x = dir * ((1 - p) * 1500 + (lt - 1) * 45);
+      const x = dir * ((1 - p) * 1500 + (lt - 1) * 8);
       if (acc) { ctx.fillStyle = ACC; ctx.fillText(clean, x, y); }
       else if (i % 2) { ctx.strokeStyle = FG; ctx.lineWidth = 3.5; ctx.strokeText(clean, x, y); }
       else { ctx.fillStyle = FG; ctx.fillText(clean, x, y); }
@@ -252,11 +253,11 @@ const ANIMS = {
   // Prefix line + a slot-machine word that rolls through options and lands on the last one.
   swap(s, lt, d, cue) {
     const opts = s.options || ['?'], t0 = TR * 0.5;
-    const P = s.__P || (s.__P = layout(s.prefix || '', 1750, [110, 96, 84, 74], 1, 'Bld', 700));
-    const size = 210, step = Math.min(0.42, (d - 1.6) / opts.length), rollT = t0 + 0.5;
+    const P = s.__P || (s.__P = layout(s.prefix || '', 840, [120, 110, 96, 84, 74], 3, 'Bld', 700));
+    ctx.font = '900 100px Blk'; const size = Math.min(210, 80000 / Math.max(...opts.map((q) => ctx.measureText(q).width))), step = Math.min(0.42, (d - 1.6) / opts.length), rollT = t0 + 0.5;
     if (cue) { cue(t0, 'swish', 0, -size * 0.62); opts.forEach((_, i) => cue(rollT + i * step, i === opts.length - 1 ? 'impact' : 'tick', 0, size * 0.55)); }
     setFont(P);
-    const py = -size * 0.62 - (P.lines - 1) * P.lh * 0.5;
+    const py = -size * 0.75 - (P.lines - 1) * P.lh * 0.5;
     P.words.forEach((o, i) => { const p = eoExpo((lt - t0 - i * 0.05) / 0.5); ctx.globalAlpha = p; drawWord(o, P, o.x, o.y + py + (1 - p) * 60); });
     ctx.globalAlpha = 1;
     const u = clamp((lt - rollT) / step, 0, opts.length - 1), idx = Math.floor(u), f = idx >= opts.length - 1 ? 0 : eioExpo((u - idx) * 1.0);
@@ -282,21 +283,23 @@ const ANIMS = {
     const str = (s.prefix || '') + Math.round(v).toLocaleString('fr-FR').replace(/[\u202f\u00a0 ]/g, '\u00a0') + (s.suffix || '');
     const pop = 1 + 0.12 * Math.exp(-Math.max(0, lt - t0 - dur) * 8) * (lt > t0 + dur ? 1 : 0);
     ctx.save(); ctx.scale(pop, pop);
-    ctx.font = `900 ${s.size || 300}px Blk`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = ACC;
+    ctx.font = '900 100px Blk'; const full = (s.prefix || '') + val.toLocaleString('fr-FR') + (s.suffix || '');
+    const size = Math.min(s.size || 290, 82000 / ctx.measureText(full).width); // the final number must fit the frame
+    ctx.font = `900 ${size}px Blk`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = ACC;
     ctx.fillText(str, 0, -90); ctx.restore();
-    const bw = 900, bp = eoExpo((lt - t0) / dur);
+    const bw = 780, bp = eoExpo((lt - t0) / dur);
     ctx.fillStyle = `rgba(${INK},0.15)`; ctx.fillRect(-bw / 2, 90, bw, 10);
     ctx.fillStyle = ACC; ctx.fillRect(-bw / 2, 90, bw * bp, 10);
     if (s.label) {
-      const L = s.__L || (s.__L = layout(s.label, 1500, [78, 70, 62, 54], 2, 'Bld', 700));
+      const L = s.__L || (s.__L = layout(s.label, 820, [96, 88, 78, 70], 3, 'Bld', 700));
       setFont(L);
-      L.words.forEach((o, i) => { const p = eoExpo((lt - t0 - 0.4 - i * 0.05) / 0.5); ctx.globalAlpha = p; drawWord(o, L, o.x, o.y + 210 + (1 - p) * 50); });
+      L.words.forEach((o, i) => { const p = eoExpo((lt - t0 - 0.4 - i * 0.05) / 0.5); ctx.globalAlpha = p; drawWord(o, L, o.x, o.y + 170 + L.lines * L.lh / 2 + (1 - p) * 50); });
       ctx.globalAlpha = 1;
     }
   },
   // Sentence appears, one word gets struck through and replaced from above.
   strike(s, lt, d, cue) {
-    const L = s.__L || (s.__L = layout(s.text, 1500, [170, 150, 130, 112, 96], 2));
+    const L = s.__L || (s.__L = layout(s.text, 840, [200, 186, 170, 150, 130, 112, 96], 3));
     const t0 = TR * 0.5, target = L.words.find((o) => norm(o.w) === norm(s.strike || '')) || L.words[L.words.length - 1];
     const tS = t0 + 0.7, tR = tS + 0.45;
     if (cue) {
@@ -351,24 +354,24 @@ function holdCam(i, lt) {
     let fx = F[0].x, fy = F[0].y;
     for (let q = 1; q < F.length; q++) { const e = eio((lt - F[q].t) / 0.9); fx += (F[q].x - F[q - 1].x) * e; fy += (F[q].y - F[q - 1].y) * e; }
     const pull = eio((lt - revealEnd) / 1.3);          // pull back to reveal the full frame
-    ox = lerp(fx * 0.6, 0, pull); oy = lerp(fy * 0.6, 0, pull);
-    zoom = lerp(1.22, 0.97, pull); rot = lerp(dir * 0.02, 0, pull);
+    ox = lerp(fx * 0.12, 0, pull); oy = lerp(fy * 0.5, 0, pull);
+    zoom = lerp(1.06, 0.97, pull); rot = lerp(dir * 0.02, 0, pull);
     // after the reveal: slow push + one quick punch-in on the key word
     const after = lt - revealEnd - 1.3;
     if (after > 0) {
       zoom += 0.1 * eio(after / Math.max(1, d - revealEnd));
-      ox += dir * 70 * eio(after / 3); rot += dir * 0.02 * eio(after / 3);
+      ox += dir * 20 * eio(after / 3); rot += dir * 0.02 * eio(after / 3);
       const room = d - revealEnd - 1.3;
       if (room > 2.4) {
         const key = F.slice().reverse().find((q) => q.type === 'impact' || q.type === 'pop') || F[Math.floor(F.length / 2)];
         const pt = 0.3, pin = eio((after - pt) / 0.7) * (1 - eio((after - pt - 1.1) / 0.8));
-        ox = lerp(ox, key.x * 0.8, pin); oy = lerp(oy, key.y * 0.8, pin);
-        zoom = lerp(zoom, 1.28, pin); rot = lerp(rot, -dir * 0.025, pin);
+        ox = lerp(ox, key.x * 0.1, pin); oy = lerp(oy, key.y * 0.8, pin);
+        zoom = lerp(zoom, 1.1, pin); rot = lerp(rot, -dir * 0.025, pin);
       }
     }
   } else {
     const m = isWorld(s) ? 0.5 : 1;
-    zoom = 1 + 0.12 * m * eio(lt / d); ox = dir * 80 * m * eio(lt / d); rot = dir * 0.03 * m * eio(lt / d);
+    zoom = 1 + 0.12 * m * eio(lt / d); ox = dir * 20 * m * eio(lt / d); rot = dir * 0.03 * m * eio(lt / d);
   }
   const c = Math.cos(P.rot), sn = Math.sin(P.rot);
   return { cx: P.x + ox * c - oy * sn, cy: P.y + ox * sn + oy * c, rot: P.rot + rot, zoom: zoom * (s.zoom || 1) };
@@ -432,7 +435,7 @@ function background(cam, t) {
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-cam.rot * 0.5); ctx.scale(cam.zoom * 0.9, cam.zoom * 0.9);
   ctx.fillStyle = `rgba(${INK},0.1)`;
   const ox = -((px % sp) + sp) % sp, oy = -((py % sp) + sp) % sp;
-  for (let x = -1300 + ox; x < 1300; x += sp) for (let y = -900 + oy; y < 900; y += sp) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }
+  for (let x = -1000 + ox; x < 1000; x += sp) for (let y = -1400 + oy; y < 1400; y += sp) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }
   ctx.restore();
 }
 function bigBgWord(s, lt, cam, P) {
@@ -450,8 +453,8 @@ function bigBgWord(s, lt, cam, P) {
 const GRAIN = [];
 function makeGrain() {
   for (let g = 0; g < 4; g++) {
-    const c = document.createElement('canvas'); c.width = 480; c.height = 270;
-    const x = c.getContext('2d'), img = x.createImageData(480, 270), r = rng(g * 17 + 5);
+    const c = document.createElement('canvas'); c.width = 270; c.height = 480;
+    const x = c.getContext('2d'), img = x.createImageData(270, 480), r = rng(g * 17 + 5);
     for (let i = 0; i < img.data.length; i += 4) { const v = r() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
     x.putImageData(img, 0, 0); GRAIN.push(c);
   }
@@ -510,7 +513,7 @@ window.render = (t) => {
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-cam.rot * 1.3);
   const fr = rng(55);
   for (let q = 0; q < 26; q++) {
-    const px = ((fr() * 4000 - cam.cx * 1.7) % 2400 + 3600) % 2400 - 1200, py = ((fr() * 4000 - cam.cy * 1.7) % 1500 + 2250) % 1500 - 750;
+    const px = ((fr() * 4000 - cam.cx * 1.7) % 1500 + 2250) % 1500 - 750, py = ((fr() * 4000 - cam.cy * 1.7) % 2400 + 3600) % 2400 - 1200;
     const rad = 2 + fr() * 7, big = fr() < 0.15;
     ctx.fillStyle = big ? ACC : `rgba(${INK},0.5)`; ctx.globalAlpha = big ? 0.5 : 0.35;
     ctx.filter = rad > 6 ? 'blur(3px)' : 'none';
@@ -529,8 +532,8 @@ window.render = (t) => {
   ctx.drawImage(GRAIN[Math.floor(t * 24) % 4], 0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   // handle + progress
-  ctx.font = '700 30px Bld'; ctx.fillStyle = (ANIMS[D.scenes[cam.u < 0.5 && cam.i > 0 ? cam.i - 1 : cam.i].anim] || {}).flood ? ON : FG; ctx.globalAlpha = 0.55; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  ctx.fillText(D.handle || '@briwald', 60, 50); ctx.globalAlpha = 1;
+  ctx.font = '700 38px Bld'; ctx.fillStyle = (ANIMS[D.scenes[cam.u < 0.5 && cam.i > 0 ? cam.i - 1 : cam.i].anim] || {}).flood ? ON : FG; ctx.globalAlpha = 0.55; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(D.handle || '@briwald', 70, 190); ctx.globalAlpha = 1;
   ctx.fillStyle = `rgba(${INK},0.15)`; ctx.fillRect(0, H - 8, W, 8);
   ctx.fillStyle = ACC; ctx.fillRect(0, H - 8, W * (t / D.total), 8);
 };
