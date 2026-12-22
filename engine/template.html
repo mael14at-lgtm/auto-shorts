@@ -26,8 +26,25 @@ const THEMES = {
   light:  (a) => ({ BG: '#F7F5F0', FG: '#111113', ACC: '#2F6BFF', ON: '#FFFFFF', INK: '0,0,0', VIG: 0.18 }),
   sky:    (a) => ({ BG: '#8ED2FF', FG: '#0B1B3A', ACC: '#FFFFFF', ON: '#0B1B3A', INK: '255,255,255', VIG: 0.22 }),
   accent: (a) => ({ BG: a, FG: '#0c0c0d', ACC: '#FFFFFF', ON: '#0c0c0d', INK: '0,0,0', VIG: 0.25 }),
+  // vivid themes
+  jaune:   () => ({ BG: '#FFD91A', FG: '#0B0B0D', ACC: '#E3001F', ON: '#FFFFFF', INK: '0,0,0', VIG: 0.1 }),
+  rouge:   () => ({ BG: '#F0142F', FG: '#FFFFFF', ACC: '#FFE21A', ON: '#0B0B0D', INK: '0,0,0', VIG: 0.16 }),
+  noir:    () => ({ BG: '#0B0B0D', FG: '#FFFFFF', ACC: '#FFD91A', ON: '#0B0B0D', INK: '255,255,255', VIG: 0.4 }),
+  cobalt:  () => ({ BG: '#1C36FF', FG: '#FFFFFF', ACC: '#FFE21A', ON: '#0B0B0D', INK: '255,255,255', VIG: 0.16 }),
+  soleil:  () => ({ BG: '#FFE21A', FG: '#0B0B0D', ACC: '#1C36FF', ON: '#FFFFFF', INK: '0,0,0', VIG: 0.1 }),
+  magenta: () => ({ BG: '#F5176C', FG: '#FFFFFF', ACC: '#FFE21A', ON: '#0B0B0D', INK: '0,0,0', VIG: 0.14 }),
+  neonVert:   () => ({ BG: '#0B0B0D', FG: '#FFFFFF', ACC: '#C8FF00', ON: '#0B0B0D', INK: '255,255,255', VIG: 0.4 }),
+  neonOrange: () => ({ BG: '#0B0B0D', FG: '#FFFFFF', ACC: '#FF5A1F', ON: '#0B0B0D', INK: '255,255,255', VIG: 0.4 }),
+  neonCyan:   () => ({ BG: '#0B0B0D', FG: '#FFFFFF', ACC: '#19E3FF', ON: '#0B0B0D', INK: '255,255,255', VIG: 0.4 }),
 };
-const AUTO_THEMES = ['light'];
+// Channel palettes: the scenes cycle through the themes in order. A script picks one with "palette".
+const PALETTES = {
+  creme: ['light'],
+  signal: ['jaune', 'rouge', 'noir'],
+  pop: ['cobalt', 'soleil', 'magenta'],
+  neon: ['neonVert', 'neonOrange', 'neonCyan'],
+};
+let AUTO_THEMES = PALETTES.creme;
 let BASE_ACC = '#D4FF3A';
 function themeOf(i) { const s = D.scenes[i]; return THEMES[s.theme || AUTO_THEMES[i % AUTO_THEMES.length]] ? THEMES[s.theme || AUTO_THEMES[i % AUTO_THEMES.length]](BASE_ACC) : THEMES.dark(BASE_ACC); }
 function applyTheme(T) { BG = T.BG; FG = T.FG; ACC = T.ACC; ON = T.ON; INK = T.INK; }
@@ -391,7 +408,15 @@ function background(cam, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   const T = themeOf(cam.i), Tp = cam.i > 0 ? themeOf(cam.i - 1) : T;
   applyTheme(cam.u < 0.5 ? Tp : T);
-  ctx.fillStyle = mix(Tp.BG, T.BG, cam.u); ctx.fillRect(0, 0, W, H);
+  if (Tp.BG === T.BG || cam.u >= 1) { ctx.fillStyle = T.BG; ctx.fillRect(0, 0, W, H); }
+  else {
+    // Each scene owns a disc of its own colour in the world: the camera travels into it. Blending two vivid colours would go through grey.
+    const P = POS[cam.i];
+    ctx.fillStyle = Tp.BG; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.zoom, cam.zoom); ctx.rotate(-cam.rot); ctx.translate(-cam.cx, -cam.cy);
+    ctx.fillStyle = T.BG; ctx.beginPath(); ctx.arc(P.x, P.y, 1150 + 2400 * cam.u * cam.u, 0, 7); ctx.fill();
+    ctx.restore();
+  }
   const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, 1200);
   g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -440,6 +465,8 @@ function drawScene(i, t, cam) {
 }
 
 window.setup = (data) => {
+  if (data.palette && !PALETTES[data.palette]) throw new Error(`Unknown palette: ${data.palette}. Allowed: ${Object.keys(PALETTES).join(', ')}`);
+  AUTO_THEMES = PALETTES[data.palette || 'creme'];
   D = data; BASE_ACC = data.accent || BASE_ACC; ACC = BASE_ACC;
   buildWorld(); makeGrain();
   // collect audio cues by letting each anim report its timings once

@@ -149,7 +149,7 @@ async function openPage(script, tl) {
   const bad = tl.scenes.filter((s) => !names.includes(s.anim)).map((s) => s.anim);
   if (bad.length) throw new Error(`Unknown anim(s): ${bad.join(', ')}. Allowed: ${names.join(', ')}`);
   const info = await page.evaluate((d) => window.setup(d), {
-    scenes: tl.scenes, total: tl.total, accent: script.accent, handle: script.handle, seed: script.number || 1,
+    scenes: tl.scenes, total: tl.total, accent: script.accent, palette: script.palette, handle: script.handle, seed: script.number || 1,
   });
   return { browser, page, events: info.events };
 }

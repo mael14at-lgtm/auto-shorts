@@ -88,7 +88,10 @@ en français.
 
 `prop` (optionnel, décor animé derrière le texte) : `coins`, `chart`, `arrows`, `rings`.
 `bg` (optionnel) : grand mot en contour à l'arrière-plan.
-Ne pas définir `theme` dans les scènes : le thème clair est le style de la chaîne.
+Ne pas définir `theme` dans les scènes : les couleurs viennent de `palette`, au premier
+niveau du script. Valeurs : `signal` (jaune, rouge, noir), `pop` (bleu, jaune, magenta),
+`neon` (fond noir, accents fluo), `creme` (ancien style clair). Le champ est obligatoire :
+utiliser `signal`, sauf autre choix de l'utilisateur.
 
 ## 1b. Voix off (ElevenLabs)
 

@@ -1,6 +1,7 @@
 {
  "number": 2,
  "theme": "peur du regard des autres",
+ "palette": "signal",
  "scenes": [
   { "anim": "slam", "text": "Personne ne te *regarde.*", "prop": "rings",
     "say": "Personne ne te regarde." },
