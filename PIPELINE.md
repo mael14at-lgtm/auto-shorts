@@ -91,7 +91,7 @@ en français.
 Ne pas définir `theme` dans les scènes : les couleurs viennent de `palette`, au premier
 niveau du script. Valeurs : `signal` (jaune, rouge, noir), `pop` (bleu, jaune, magenta),
 `neon` (fond noir, accents fluo), `creme` (ancien style clair). Le champ est obligatoire :
-utiliser `signal`, sauf autre choix de l'utilisateur.
+utiliser `neon` (choix de l'utilisateur), sauf nouveau choix de l'utilisateur.
 
 ## 1b. Voix off (ElevenLabs)
 
