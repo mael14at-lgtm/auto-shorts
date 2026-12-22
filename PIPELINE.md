@@ -13,6 +13,17 @@ sans intervention humaine.
 3. Si une vidéo a déjà été publiée aujourd'hui (date du jour, fuseau
    `Europe/Zurich`, présente dans `history.json`), **s'arrêter** : rien à faire.
 
+4. Vérifier le compte dans Metricool (`getScheduledPosts`, `brandId` 8383078, des
+   30 derniers jours aux 30 prochains) : sujets déjà publiés, programmés ou en
+   brouillon, et publications déjà prévues aujourd'hui à 18:00 (`draft: false`).
+   - Ne jamais reprendre un sujet déjà publié ou programmé sur le compte,
+     même dans un autre style.
+   - Si une autre publication (hors brouillon) est déjà prévue à 18:00, ne pas
+     publier à la même heure : prévenir l'utilisateur.
+
+`drafts/` contient des scripts écartés : ne pas les publier ni reprendre leur sujet
+sans l'accord de l'utilisateur.
+
 ## 1. Écrire le script
 
 Créer `scripts/NNNN.json` (numéro sur 4 chiffres).
