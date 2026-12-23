@@ -1,0 +1,118 @@
+{
+ "number": 0,
+ "engine": "savoir",
+ "theme": "GPS et relativité : les horloges des satellites avancent",
+ "scenes": [
+  {
+   "say": "Sans Einstein, ton GPS serait faux."
+  },
+  {
+   "say": "Ton téléphone écoute au moins quatre satellites, à vingt mille kilomètres au-dessus de toi."
+  },
+  {
+   "say": "Et ce qu'ils lui envoient surtout, c'est l'heure."
+  },
+  {
+   "say": "Mais là-haut, le temps passe plus vite : trente-huit microsecondes de plus par jour."
+  },
+  {
+   "say": "Minuscule ? Sans correction, ça ferait onze kilomètres d'erreur de distance, chaque jour."
+  },
+  {
+   "say": "Alors on règle leurs horloges un peu plus lentement, avant le décollage. Merci, Einstein."
+  },
+  {
+   "say": "Ce que tu ne vois pas, expliqué en trente secondes : abonne-toi."
+  }
+ ],
+ "title": "Sans Einstein, ton GPS serait faux",
+ "caption": "Sans Einstein, ton GPS serait faux. 🛰️\n\nÀ 20 200 km d'altitude, les horloges des satellites avancent d'environ 38 microsecondes par jour. Sans correction, ça ferait à peu près 11 km d'erreur de distance, chaque jour.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#gps #einstein #science #savoircache #briwald",
+ "sources": [
+  "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps",
+  "https://www.e-education.psu.edu/geog862/node/1714"
+ ],
+ "voice": "../voice/savoir-gps.mp3",
+ "words": [
+  {"text": "Sans", "start": 0, "end": 0.232},
+  {"text": "Einstein,", "start": 0.267, "end": 0.894},
+  {"text": "ton", "start": 0.975, "end": 1.219},
+  {"text": "GPS", "start": 1.312, "end": 2.183},
+  {"text": "serait", "start": 2.299, "end": 2.635},
+  {"text": "faux.", "start": 2.694, "end": 3.065},
+  {"text": "Ton", "start": 3.193, "end": 3.367},
+  {"text": "téléphone", "start": 3.413, "end": 3.936},
+  {"text": "écoute", "start": 3.994, "end": 4.389},
+  {"text": "au", "start": 4.423, "end": 4.551},
+  {"text": "moins", "start": 4.609, "end": 4.853},
+  {"text": "quatre", "start": 4.969, "end": 5.352},
+  {"text": "satellites,", "start": 5.399, "end": 6.002},
+  {"text": "à", "start": 6.153, "end": 6.211},
+  {"text": "vingt", "start": 6.385, "end": 6.618},
+  {"text": "mille", "start": 6.676, "end": 6.954},
+  {"text": "kilomètres", "start": 6.989, "end": 7.57},
+  {"text": "au-dessus", "start": 7.593, "end": 7.999},
+  {"text": "de", "start": 8.022, "end": 8.104},
+  {"text": "toi.", "start": 8.15, "end": 8.452},
+  {"text": "Et", "start": 8.603, "end": 8.742},
+  {"text": "ce", "start": 8.766, "end": 8.812},
+  {"text": "qu'ils", "start": 8.835, "end": 9.009},
+  {"text": "lui", "start": 9.033, "end": 9.114},
+  {"text": "envoient", "start": 9.16, "end": 9.52},
+  {"text": "surtout,", "start": 9.555, "end": 10.066},
+  {"text": "c'est", "start": 10.24, "end": 10.449},
+  {"text": "l'heure.", "start": 10.472, "end": 10.867},
+  {"text": "Mais", "start": 11.076, "end": 11.238},
+  {"text": "là-haut,", "start": 11.262, "end": 11.68},
+  {"text": "le", "start": 11.831, "end": 11.935},
+  {"text": "temps", "start": 11.993, "end": 12.19},
+  {"text": "passe", "start": 12.214, "end": 12.469},
+  {"text": "plus", "start": 12.516, "end": 12.701},
+  {"text": "vite", "start": 12.725, "end": 13.108},
+  {"text": ":", "start": 13.142, "end": 13.165},
+  {"text": "trente-huit", "start": 13.316, "end": 13.792},
+  {"text": "microsecondes", "start": 13.815, "end": 14.5},
+  {"text": "de", "start": 14.524, "end": 14.593},
+  {"text": "plus", "start": 14.651, "end": 14.86},
+  {"text": "par", "start": 14.907, "end": 15.023},
+  {"text": "jour.", "start": 15.092, "end": 15.464},
+  {"text": "Minuscule", "start": 15.708, "end": 16.323},
+  {"text": "?", "start": 16.439, "end": 16.474},
+  {"text": "Sans", "start": 16.718, "end": 16.938},
+  {"text": "correction,", "start": 16.962, "end": 17.542},
+  {"text": "ça", "start": 17.658, "end": 17.774},
+  {"text": "ferait", "start": 17.844, "end": 18.134},
+  {"text": "onze", "start": 18.227, "end": 18.517},
+  {"text": "kilomètres", "start": 18.541, "end": 19.063},
+  {"text": "d'erreur", "start": 19.086, "end": 19.33},
+  {"text": "de", "start": 19.388, "end": 19.458},
+  {"text": "distance,", "start": 19.493, "end": 20.085},
+  {"text": "chaque", "start": 20.201, "end": 20.503},
+  {"text": "jour.", "start": 20.526, "end": 20.909},
+  {"text": "Alors", "start": 21.188, "end": 21.501},
+  {"text": "on", "start": 21.536, "end": 21.641},
+  {"text": "règle", "start": 21.699, "end": 21.966},
+  {"text": "leurs", "start": 22.012, "end": 22.175},
+  {"text": "horloges", "start": 22.233, "end": 22.604},
+  {"text": "un", "start": 22.639, "end": 22.732},
+  {"text": "peu", "start": 22.767, "end": 22.871},
+  {"text": "plus", "start": 22.906, "end": 23.057},
+  {"text": "lentement,", "start": 23.08, "end": 23.637},
+  {"text": "avant", "start": 23.684, "end": 23.962},
+  {"text": "le", "start": 23.986, "end": 24.044},
+  {"text": "décollage.", "start": 24.09, "end": 24.729},
+  {"text": "Merci,", "start": 24.903, "end": 25.402},
+  {"text": "Einstein.", "start": 25.449, "end": 26.099},
+  {"text": "Ce", "start": 26.273, "end": 26.401},
+  {"text": "que", "start": 26.447, "end": 26.517},
+  {"text": "tu", "start": 26.552, "end": 26.633},
+  {"text": "ne", "start": 26.668, "end": 26.714},
+  {"text": "vois", "start": 26.749, "end": 26.888},
+  {"text": "pas,", "start": 26.923, "end": 27.178},
+  {"text": "expliqué", "start": 27.271, "end": 27.771},
+  {"text": "en", "start": 27.817, "end": 27.863},
+  {"text": "trente", "start": 27.933, "end": 28.154},
+  {"text": "secondes", "start": 28.177, "end": 28.641},
+  {"text": ":", "start": 28.676, "end": 28.734},
+  {"text": "abonne-toi.", "start": 28.908, "end": 29.814}
+ ]
+}

@@ -24,106 +24,81 @@ sans intervention humaine.
 `drafts/` contient des scripts écartés : ne pas les publier ni reprendre leur sujet
 sans l'accord de l'utilisateur.
 
+## Quel moteur ?
+
+- **Thème de la chaîne depuis le 23/12/2026 (demande de l'utilisateur) : « savoir caché ».**
+  Toute nouvelle vidéo utilise `engine/savoir/` et suit les étapes ci-dessous.
+- Un script préparé **sans** `"engine": "savoir"` (par exemple `scripts/0002.json`) se rend avec l'ancien moteur :
+  `node engine/render.js scripts/NNNN.json out/NNNN.mp4`. Ne plus écrire de nouveau script pour ce moteur
+  ni de sujet mindset, argent ou motivation.
+
 ## 1. Écrire le script
 
-Créer `scripts/NNNN.json` (numéro sur 4 chiffres).
+**Script préparé à l'avance** : si `scripts/NNNN.json` existe déjà pour ce numéro, l'utiliser tel quel,
+puis passer à l'étape 1b s'il n'a pas de champ `voice`, sinon à l'étape 2.
 
-**Script préparé à l'avance** : si `scripts/NNNN.json` existe déjà pour ce numéro
-(validé avec l'utilisateur), l'utiliser tel quel au lieu d'en écrire un nouveau,
-puis passer à l'étape 1b s'il n'a pas encore de champ `voice`, sinon à l'étape 2.
+Sinon, créer `scripts/NNNN.json` (textes) et `scripts/NNNN.scenes.js` (dessins), numéro sur 4 chiffres.
 
-**Thème de la chaîne** : mindset, argent, discipline, productivité,
-habitudes, business. Ton direct, tutoiement, phrases courtes et percutantes,
-en français.
+**Le concept.** Un objet ou un geste de tous les jours, le mécanisme surprenant qu'il cache, une explication
+en images. Promesse : « Ce que tu ne vois pas, expliqué en 30 secondes ». Tutoiement, phrases courtes,
+précision scientifique, une touche d'humour à la fin. Modèle à égaler, validé par l'utilisateur :
+`examples/savoir-gps.json` + `examples/savoir-gps.scenes.js`. Le regarder avec `--stills` avant de commencer.
 
-**Règles**
+**Choisir le sujet**
+- Piocher dans `ideas.md` ou trouver mieux. Il doit être absent de `history.json`, de `examples/` et du compte
+  Metricool (étape 0). Déjà traités aussi : le GPS et Einstein, le trajet d'un message sous l'Atlantique (série INVISIBLE),
+  Toumaï et Laetoli (série Histoire de l'humanité).
+- **Vérifier chaque fait avant d'écrire** : chercher sur le web au moins 2 sources fiables et indépendantes
+  (université, organisme public, fabricant, revue, encyclopédie) pour chaque chiffre et pour le mécanisme.
+  Mettre leurs liens dans `sources`. Un fait discuté, une légende ou un chiffre non confirmé : ne pas l'utiliser,
+  et changer de sujet si c'était le cœur de la vidéo. Dire « environ » pour un ordre de grandeur.
 
-- Sujet et angle **différents** de tous ceux de `history.json`
-  (comparer les champs `theme` et `title`).
-- Texte **original** : jamais de citation d'une personne réelle,
-  jamais de copie d'un créateur.
-- Pas de statistique ni de chiffre présenté comme un fait, sauf s'il est
-  connu et vérifiable. Sinon, préférer des chiffres non factuels
-  (« 365 jours », « 1 % par jour »).
-- Pas de promesse d'argent facile, pas de conseil financier précis.
-- 6 à 8 scènes. La première est un hook fort (question ou affirmation choc).
-  La dernière est un appel à s'abonner.
-- Jamais deux fois la même animation d'affilée. Utiliser au moins 5 animations
-  différentes.
-- Mots mis en avant entre astérisques : `*argent*`. 1 ou 2 par scène, maximum.
-- Format vertical 9:16 : écrire court. Lignes de `split` : 18 caractères maximum ; lignes de `stack` et
-  options de `swap` : 11 caractères maximum. Au-delà, le moteur réduit la taille du texte.
-- Durée totale visée : 25 à 40 s (le moteur calcule la durée de chaque scène).
+**Structure** : 6 ou 7 scènes, 28 à 38 s.
+1. Accroche : une affirmation surprenante et vraie, et l'image bouge dès la première seconde.
+   C'est la scène la plus importante : sur Instagram, 71 à 96 % des gens partent avant 3 secondes.
+2. à 5. Le mécanisme, une seule idée par scène, avec au moins un chiffre marquant.
+6. La chute : pourquoi ça marche quand même, ou un clin d'œil.
+7. Fin : `{ draw: outro }`, phrase `"Savoir caché. Abonne-toi."`
 
-**Format** (exemple complet : `examples/exemple.json`)
+**Format du script**
 
 ```json
 {
-  "number": 2,
-  "theme": "résumé du sujet en quelques mots",
-  "scenes": [
-    { "anim": "slam",   "text": "Tu cours après *l'argent* ?", "prop": "coins",
-      "say": "Tu cours après l'argent ?", "vo": [0, 1.4] },
-    { "anim": "strike", "text": "Le problème c'est pas l'argent.", "strike": "l'argent.", "replace": "TOI." },
-    { "anim": "swap",   "prefix": "Ce qui te rend riche, c'est ta", "options": ["chance", "diplôme", "patience", "VALEUR"] },
-    { "anim": "stack",  "lines": ["Apprends.", "Construis.", "*Répète.*"], "bg": "focus" },
-    { "anim": "count",  "value": 365, "suffix": " jours", "label": "pour devenir quelqu'un d'autre.", "prop": "rings" },
-    { "anim": "split",  "lines": ["L'argent suit", "*la valeur.*"], "prop": "chart" },
-    { "anim": "rise",   "text": "Abonne-toi pour ta dose de *mindset.*" }
-  ],
-  "title": "Titre YouTube (max 90 caractères)",
-  "caption": "Légende courte + 4 à 6 hashtags pertinents"
+  "number": 3, "engine": "savoir", "theme": "résumé du sujet",
+  "scenes": [ { "say": "Phrase dite par la voix." }, { "say": "Savoir caché. Abonne-toi." } ],
+  "title": "Titre court et intrigant (90 caractères maximum)",
+  "caption": "Accroche + explication en 2 phrases + 4 à 6 hashtags",
+  "sources": ["https://...", "https://..."]
 }
 ```
 
-**Animations disponibles (`anim`)**
+`say` : 1 ou 2 phrases, nombres en toutes lettres. **350 caractères maximum au total** (crédits ElevenLabs limités).
+`min` (optionnel) : durée minimale de la scène, en secondes.
 
-| anim     | champs                                 | effet |
-|----------|----------------------------------------|-------|
-| `slam`   | `text`                                 | les mots arrivent un par un |
-| `rise`   | `text`                                 | les lettres montent, surligneur sur les mots `*...*` |
-| `split`  | `lines` (2 lignes)                     | lignes qui glissent en sens opposés, la ligne avec `*` est encadrée |
-| `stack`  | `lines` (2 à 4 mots courts), `bg`      | grands mots empilés, plein / contour |
-| `swap`   | `prefix`, `options` (3 à 5)            | mot qui défile, le dernier est retenu |
-| `count`  | `value`, `prefix`, `suffix`, `label`   | chiffre qui roule |
-| `strike` | `text`, `strike` (mot exact du texte), `replace` | mot barré puis remplacé |
+**Dessiner les scènes** (`scripts/NNNN.scenes.js`, même structure que l'exemple, dans une fonction `(() => { ... })();`)
 
-Scènes illustrées (`engine/scenes.js`), à préférer aux animations de texte ci-dessus :
+`window.SCENES` a autant d'éléments que `scenes`. Chaque élément : `draw(t, at, d)`, `sfx`, `quiet: true` (sans batterie).
+- `t` : secondes depuis le début de la scène ; `d` : durée de la scène.
+- `at('mot', secours, n)` : moment où la voix dit ce mot. Y caler les apparitions et les chiffres.
+  Toujours donner le secours (en secondes) : il sert quand il n'y a pas de voix.
+- `sfx` : `[[temps, 'bruit'], ...]` ou `at => [...]`. Bruits : `blip`, `alert`, `ping`, `tick`, `tock`, `impact`,
+  `boom`, `whoosh`, `riser` (se termine au temps donné), `shimmer`, `fall`.
+- Outils de `engine/savoir/kit.js` : `text` (lignes séparées par `|`, mots `*en couleur*`), `label`, `bg`, `stars`,
+  `map`, `route`, `dot`, `globe`, `sat`, `clock`, `card` (suivi de `c.restore()`), `outro`, couleurs `CY VI WH RD`,
+  courbes `eo eio bk`, `pr(t, début, fin)`, `lp(a, b, u)`, contexte canvas `c`, taille `W` et `H`.
+- Zones : titre entre y 340 et 600 ; dessin principal entre y 620 et 1560 ; rien d'important sous y 1560
+  ni à moins de 70 px des bords (boutons des applications).
 
-| `anim`    | champs                                      | effet |
-|-----------|---------------------------------------------|-------|
-| `eyes`    | `text`                                      | mur d'yeux qui fixent, puis se ferment |
-| `sign`    | `lead`, `lines` (1 ou 2)                    | enseigne au néon qui s'allume sur un mur de briques |
-| `bubbles` | `prefix`, `options` (3 ou 4, chute en dernier) | bulles de dialogue qui éclatent, il reste la chute |
-| `crowd`   | `text`                                      | foule, une personne trébuche puis se fond dans la masse |
-| `dust`    | `from`, `to`, `label` (optionnel)           | un mot tombe en particules qui en forment un autre |
-| `panels`  | `lines` (3), `icons` (3 : `talk`, `up`, `check`, `bolt`) | trois panneaux de couleur avec pictogramme |
-| `button`  | `text`, `button` (2 textes, optionnel)      | un curseur clique sur « S'abonner » |
-
-`cut` (optionnel, transition d'entrée) : `bars`, `sweep`, `iris`, ou `travel` (par défaut).
-`backdrop` (optionnel) : `dots`, `waves`, `floor`, `none`.
-
-**Règle de variété (demande de l'utilisateur : ne pas revoir toujours les mêmes images).**
-- Lire les `anim` des deux derniers scripts de `scripts/`. Au plus 2 scènes de la vidéo du jour
-  peuvent reprendre une `anim` de la veille, et jamais à la même place.
-- Chaque vidéo contient au moins 2 scènes illustrées nouvelles, dessinées pour son sujet et
-  ajoutées à `engine/scenes.js` en vertical (1080×1920, zones sûres en tête du fichier) (objets, personnages, lieux, pas seulement du texte), et au
-  tableau ci-dessus. Ajouter leur durée dans `extra` de `engine/render.js`.
-- Une même vidéo n'utilise jamais deux fois la même `anim`, et utilise au moins 2 `cut` différents.
-- Vérifier les nouvelles scènes avec `--stills` avant le rendu.
-
-`prop` (optionnel, décor animé derrière le texte) : `coins`, `chart`, `arrows`, `rings`.
-`bg` (optionnel) : grand mot en contour à l'arrière-plan.
-Ne pas définir `theme` dans les scènes : les couleurs viennent de `palette`, au premier
-niveau du script. Valeurs : `signal` (jaune, rouge, noir), `pop` (bleu, jaune, magenta),
-`neon` (fond noir, accents fluo), `creme` (ancien style clair). Le champ est obligatoire :
-utiliser `neon` (choix de l'utilisateur), sauf nouveau choix de l'utilisateur.
+**Exigences visuelles**
+- Dessiner l'objet du sujet : au moins 4 scènes avec des dessins nouveaux, propres à cette vidéo. Pas de scène avec
+  seulement du texte, sauf la fin. Ne pas recopier la carte, le globe ou les satellites si le sujet ne les demande pas.
+- Tout bouge en continu : mouvement de caméra, matière, lumière. Une action nette par scène.
+- Garder l'identité : fond sombre, accent cyan, violet en second, rouge pour l'erreur ou le danger, mêmes polices.
+- Le texte à l'écran résume la phrase dite et suffit pour comprendre sans le son.
 
 ## 1b. Voix off (ElevenLabs)
 
 Chaque scène a une phrase parlée, champ `say` : ce que la voix dit pendant la scène.
-Elle reprend le texte à l'écran en phrase naturelle (« ×37 » s'écrit
-« trente-sept fois »), 1 ou 2 phrases courtes, pas plus de 15 mots.
 
 1. `account_get_usage` : vérifier qu'il reste assez de crédits
    (`character_limit - character_count` ≥ nombre de caractères de tous les `say`).
@@ -134,36 +109,36 @@ Elle reprend le texte à l'écran en phrase naturelle (« ×37 » s'écrit
    - `generations_count` : `1`. Ne jamais relancer l'appel pour réessayer (facturé deux fois).
 3. `creative_get_flow_run_status` jusqu'à `all_completed`. Télécharger le MP3 avec
    `fallback_download_url` (hôte storage.googleapis.com) vers `voice/NNNN.mp3`.
-4. Le résultat contient `words` (début et fin de chaque mot, en secondes).
-   Pour chaque scène, écrire `"vo": [début du premier mot, fin du dernier mot]`
-   de sa phrase `say`. Ajouter `"voice": "../voice/NNNN.mp3"` au script.
+4. Le résultat contient `words` (début et fin de chaque mot, en secondes). Le copier dans le script :
+   `"words": [{"text": "...", "start": 0, "end": 0.2}, ...]`, et ajouter `"voice": "../voice/NNNN.mp3"`.
 
-Le moteur place chaque phrase 0,6 s après le début de sa scène, allonge la scène
-si la phrase est longue et baisse la musique sous la voix.
+Le moteur `savoir` découpe la voix par scène tout seul et refuse un script dont les `say` ne correspondent pas
+aux mots de la voix. (Ancien moteur : champ `"vo": [début, fin]` par scène à la place de `words`.)
 
-Si les crédits manquent ou si ElevenLabs échoue : ne pas mettre `voice` ni `vo`,
+Si les crédits manquent ou si ElevenLabs échoue : ne pas mettre `voice` ni `words`,
+prévenir l'utilisateur dans le résumé,
 rendre la vidéo sans voix, et le noter dans `history.json` (`"voice": "non : <raison>"`).
 
 ## 2. Vérifier le rendu
 
 ```bash
-node engine/render.js scripts/NNNN.json /tmp/stills.png --stills
+node engine/savoir/render.js scripts/NNNN.json out/NNNN.png --stills
 ```
 
 Ouvrir l'image (une ligne par scène, 7 instants). Corriger le script si un texte
 déborde, se chevauche ou est illisible, puis recommencer.
-Le rendu doit réussir sans erreur (le moteur refuse une animation inconnue et
-une durée hors de 10 à 90 s).
+Comparer avec l'exemple GPS : si une scène est vide, statique ou moins soignée, la redessiner.
+Le rendu doit réussir sans erreur (le moteur refuse une durée hors de 15 à 60 s).
 
 ## 3. Rendre la vidéo
 
 ```bash
-node engine/render.js scripts/NNNN.json out/NNNN.mp4
+node engine/savoir/render.js scripts/NNNN.json out/NNNN.mp4
 ```
 
-Compter environ 15 minutes (60 images/s, rendu en 4 parties parallèles) : lancer la commande en arrière-plan. Vérifier avec `ffprobe` : 1080×1920 (vertical), 60 i/s, piste audio
-présente, durée cohérente. Vérifier aussi le volume (`ebur128`) : entre −17 et −13 LUFS.
-Pour refaire seulement le son d'une vidéo déjà rendue : ajouter `--audio` à la commande.
+Compter 1 à 2 minutes. Vérifier avec `ffprobe` : 1080×1920 (vertical), 30 i/s, piste audio présente, durée cohérente.
+Vérifier aussi le volume (`ebur128`) : entre −17 et −13 LUFS.
+(Ancien moteur : environ 15 minutes en arrière-plan, 60 i/s.)
 
 ## 4. Mettre la vidéo en ligne
 
@@ -187,7 +162,7 @@ Outil `createScheduledPost` du connecteur Metricool :
   moins de 15 minutes, prendre maintenant + 15 minutes.
 - `info` :
   - `autoPublish: true`, `draft: false`
-  - `text` : la `caption` du script. Si la vidéo a une voix off ElevenLabs,
+  - `text` : la `caption` du script, puis `Sources : ` et le nom court des sources (sans lien). Si la vidéo a une voix off ElevenLabs,
     ajouter à la fin, sur une nouvelle ligne : `Voix : ElevenLabs (elevenlabs.io)`
     (mention obligatoire avec le plan gratuit d'ElevenLabs). Ne pas l'ajouter si le
     script contient déjà la mention.
@@ -211,7 +186,7 @@ Ajouter une entrée à `history.json` :
   "video_url": "...", "scheduled_for": "...", "metricool": "ok | erreur ..." }
 ```
 
-Puis commit sur `main` (`scripts/NNNN.json`, `voice/NNNN.mp3` et `history.json`) et push.
+Puis commit sur `main` (`scripts/NNNN.json`, `scripts/NNNN.scenes.js`, `voice/NNNN.mp3` et `history.json`) et push.
 Ne jamais committer `out/` sur `main`.
 
 ## En cas d'échec

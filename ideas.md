@@ -1,0 +1,18 @@
+# Sujets « savoir caché »
+
+Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écrire. Rayer un sujet une fois publié.
+
+- Carte sans contact : elle n'a pas de pile, le terminal l'alimente à distance.
+- Micro-ondes : la grille de la porte laisse passer la lumière mais bloque les ondes.
+- Casque à réduction de bruit : il ajoute du son pour créer du silence.
+- QR code : il reste lisible même en partie abîmé.
+- Code-barres : son dernier chiffre sert à vérifier les autres.
+- Hublot d'avion : à quoi sert le petit trou.
+- Écran tactile : pourquoi il ignore un gant ordinaire.
+- La seconde : elle est définie par un atome de césium.
+- Wi-Fi et micro-ondes : des ondes de fréquence voisine.
+- Reconnaissance de musique : une chanson devient une carte de points.
+- Photo JPEG : ce que l'image jette sans que tu le voies.
+- Ascenseur : le frein qui se bloque si le câble lâche.
+- Captcha : ce que tes réponses ont aidé à lire.
+- Passeport : la puce cachée dans la couverture.
