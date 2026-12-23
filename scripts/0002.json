@@ -1,0 +1,103 @@
+{
+ "number": 2,
+ "engine": "savoir",
+ "theme": "carte sans contact : elle n'a pas de pile, le terminal l'alimente",
+ "scenes": [
+  {
+   "say": "Ta carte bancaire n'a pas de pile.",
+   "min": 3.5
+  },
+  {
+   "say": "Pourtant, elle contient un mini-ordinateur, éteint toute la journée."
+  },
+  {
+   "say": "Dans le plastique se cache une antenne : un simple fil en boucle."
+  },
+  {
+   "say": "Le terminal émet un champ magnétique. La boucle en fait du courant.",
+   "min": 5.5
+  },
+  {
+   "say": "La puce s'allume, et calcule un code unique pour cet achat.",
+   "min": 5
+  },
+  {
+   "say": "Tu retires la carte ? Elle s'éteint.",
+   "min": 3.5
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4
+  }
+ ],
+ "title": "Ta carte bancaire n'a pas de pile",
+ "caption": "Ta carte bancaire n'a pas de pile. 💳\n\nEn sans contact, c'est le terminal qui l'alimente : son champ magnétique crée un courant dans l'antenne cachée dans le plastique. La puce s'allume alors et calcule un code propre à cet achat.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#sanscontact #nfc #technologie #science #savoircache #briwald",
+ "sources": [
+  "https://nfc-forum.org/learn/NFC-technology/",
+  "https://www.analog.com/en/resources/technical-articles/need-nfcrfid-tomorrow-is-today-in-this-constant-state-of-innovation.html",
+  "https://www.mastercard.com/contactless/doc/MasterCardContactless_SecurityFactSheet_2015.pdf"
+ ],
+ "voice": "../voice/0002.mp3",
+ "words": [
+  {"text": "Ta", "start": 0.0, "end": 0.174},
+  {"text": "carte", "start": 0.209, "end": 0.418},
+  {"text": "bancaire", "start": 0.441, "end": 0.824},
+  {"text": "n'a", "start": 0.848, "end": 0.917},
+  {"text": "pas", "start": 0.987, "end": 1.115},
+  {"text": "de", "start": 1.138, "end": 1.196},
+  {"text": "pile.", "start": 1.231, "end": 1.66},
+  {"text": "Pourtant,", "start": 1.811, "end": 2.299},
+  {"text": "elle", "start": 2.345, "end": 2.508},
+  {"text": "contient", "start": 2.531, "end": 2.926},
+  {"text": "un", "start": 2.995, "end": 3.088},
+  {"text": "mini-ordinateur,", "start": 3.146, "end": 4.18},
+  {"text": "éteint", "start": 4.272, "end": 4.644},
+  {"text": "toute", "start": 4.714, "end": 4.934},
+  {"text": "la", "start": 4.957, "end": 5.016},
+  {"text": "journée.", "start": 5.074, "end": 5.538},
+  {"text": "Dans", "start": 5.863, "end": 6.026},
+  {"text": "le", "start": 6.049, "end": 6.107},
+  {"text": "plastique", "start": 6.142, "end": 6.594},
+  {"text": "se", "start": 6.618, "end": 6.711},
+  {"text": "cache", "start": 6.757, "end": 7.001},
+  {"text": "une", "start": 7.024, "end": 7.117},
+  {"text": "antenne", "start": 7.14, "end": 7.546},
+  {"text": "un", "start": 7.837, "end": 7.941},
+  {"text": "simple", "start": 8.057, "end": 8.417},
+  {"text": "fil", "start": 8.487, "end": 8.673},
+  {"text": "en", "start": 8.731, "end": 8.777},
+  {"text": "boucle.", "start": 8.835, "end": 9.253},
+  {"text": "Le", "start": 9.497, "end": 9.613},
+  {"text": "terminal", "start": 9.659, "end": 10.182},
+  {"text": "émet", "start": 10.263, "end": 10.519},
+  {"text": "un", "start": 10.565, "end": 10.612},
+  {"text": "champ", "start": 10.67, "end": 10.879},
+  {"text": "magnétique.", "start": 10.925, "end": 11.645},
+  {"text": "La", "start": 11.854, "end": 11.97},
+  {"text": "boucle", "start": 12.04, "end": 12.353},
+  {"text": "en", "start": 12.388, "end": 12.469},
+  {"text": "fait", "start": 12.55, "end": 12.713},
+  {"text": "du", "start": 12.736, "end": 12.817},
+  {"text": "courant.", "start": 12.863, "end": 13.293},
+  {"text": "La", "start": 13.572, "end": 13.688},
+  {"text": "puce", "start": 13.746, "end": 14.013},
+  {"text": "s'allume,", "start": 14.036, "end": 14.547},
+  {"text": "et", "start": 14.663, "end": 14.779},
+  {"text": "calcule", "start": 14.814, "end": 15.209},
+  {"text": "un", "start": 15.232, "end": 15.278},
+  {"text": "code", "start": 15.336, "end": 15.534},
+  {"text": "unique", "start": 15.627, "end": 15.928},
+  {"text": "pour", "start": 15.952, "end": 16.056},
+  {"text": "cet", "start": 16.103, "end": 16.242},
+  {"text": "achat.", "start": 16.3, "end": 16.695},
+  {"text": "Tu", "start": 16.939, "end": 17.078},
+  {"text": "retires", "start": 17.124, "end": 17.391},
+  {"text": "la", "start": 17.415, "end": 17.473},
+  {"text": "carte", "start": 17.507, "end": 17.798},
+  {"text": "Elle", "start": 18.297, "end": 18.494},
+  {"text": "s'éteint.", "start": 18.529, "end": 18.959},
+  {"text": "Savoir", "start": 19.284, "end": 19.667},
+  {"text": "caché.", "start": 19.713, "end": 20.247},
+  {"text": "Abonne-toi.", "start": 20.456, "end": 21.316}
+ ]
+}

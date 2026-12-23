@@ -2,7 +2,7 @@
 
 Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écrire. Rayer un sujet une fois publié.
 
-- Carte sans contact : elle n'a pas de pile, le terminal l'alimente à distance.
+- ~~Carte sans contact : elle n'a pas de pile, le terminal l'alimente à distance.~~ (vidéo 2)
 - Micro-ondes : la grille de la porte laisse passer la lumière mais bloque les ondes.
 - Casque à réduction de bruit : il ajoute du son pour créer du silence.
 - QR code : il reste lisible même en partie abîmé.
