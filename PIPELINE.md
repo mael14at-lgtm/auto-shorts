@@ -28,7 +28,7 @@ sans l'accord de l'utilisateur.
 
 - **Thème de la chaîne depuis le 23/12/2026 (demande de l'utilisateur) : « savoir caché ».**
   Toute nouvelle vidéo utilise `engine/savoir/` et suit les étapes ci-dessous.
-- Un script préparé **sans** `"engine": "savoir"` (par exemple `scripts/0002.json`) se rend avec l'ancien moteur :
+- Un script préparé **sans** `"engine": "savoir"` (par exemple `drafts/regard-des-autres.json`) se rend avec l'ancien moteur :
   `node engine/render.js scripts/NNNN.json out/NNNN.mp4`. Ne plus écrire de nouveau script pour ce moteur
   ni de sujet mindset, argent ou motivation.
 
