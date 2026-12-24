@@ -1,0 +1,43 @@
+{
+ "number": 3,
+ "engine": "savoir",
+ "theme": "casque à réduction de bruit : il ajoute du son pour créer du silence",
+ "scenes": [
+  {
+   "say": "Ton casque crée du silence en ajoutant du son.",
+   "min": 3.5
+  },
+  {
+   "say": "Son micro écoute le grondement : des bosses et des creux.",
+   "min": 4.5
+  },
+  {
+   "say": "Il rejoue la même onde, à l'envers.",
+   "min": 4
+  },
+  {
+   "say": "Bosse contre creux : ils s'annulent.",
+   "min": 4.5
+  },
+  {
+   "say": "Amar Bose imagine le sien en avion, en mille neuf cent soixante-dix-huit.",
+   "min": 5
+  },
+  {
+   "say": "Les voix, elles, passent encore. Courage pour le repas de famille.",
+   "min": 5
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4
+  }
+ ],
+ "title": "Ton casque crée du silence avec du son",
+ "caption": "Ton casque crée du silence en ajoutant du son. 🎧\n\nUn casque à réduction de bruit active écoute le grondement autour de toi, puis joue la même onde à l'envers : les bosses de l'une remplissent les creux de l'autre, et le bruit s'efface. Il est surtout efficace sur les sons graves et réguliers. Les voix, elles, passent encore en partie.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#reductiondebruit #casque #son #science #savoircache #briwald",
+ "sources": [
+  "https://www.scientificamerican.com/article/how-do-active-noise-canceling-headphones-work/",
+  "https://www.sciencefocus.com/science/how-do-noise-cancelling-headphones-cancel-sounds",
+  "https://timeline.bose.com/decade/the-seventies",
+  "https://www.thebroadcastbridge.com/content/entry/1946/how-a-genius-engineer-designed-the-first-noise-cancelling-headsets"
+ ]
+}
