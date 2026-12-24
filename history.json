@@ -18,5 +18,15 @@
   "scheduled_for": "2026-12-23T18:00:00 Europe/Zurich",
   "metricool": "ok (programmé)",
   "voice": "oui"
+ },
+ {
+  "number": 3,
+  "date": "2026-12-24",
+  "theme": "casque à réduction de bruit : il ajoute du son pour créer du silence",
+  "title": "Ton casque crée du silence avec du son",
+  "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0003.mp4",
+  "scheduled_for": "2026-12-24T18:00:00 Europe/Zurich",
+  "metricool": "ok (programmé)",
+  "voice": "oui"
  }
 ]
