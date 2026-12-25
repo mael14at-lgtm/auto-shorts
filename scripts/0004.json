@@ -1,0 +1,325 @@
+{
+ "number": 4,
+ "engine": "savoir",
+ "theme": "QR code : il reste lisible même abîmé grâce à la correction d'erreurs",
+ "scenes": [
+  {
+   "say": "Ce QR code est abîmé. Il marche encore.",
+   "min": 4
+  },
+  {
+   "say": "Les trois carrés guident ton téléphone.",
+   "min": 4
+  },
+  {
+   "say": "Le reste, ce sont des zéros et des uns.",
+   "min": 4
+  },
+  {
+   "say": "Mais une partie ne sert qu'à réparer l'autre.",
+   "min": 4.5
+  },
+  {
+   "say": "Au niveau maximum, il supporte environ trente pour cent de dégâts.",
+   "min": 5
+  },
+  {
+   "say": "Un logo en plein milieu ? Juste un dégât bien placé.",
+   "min": 4.5
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4
+  }
+ ],
+ "title": "Ce QR code est abîmé, il marche encore",
+ "caption": "Ce QR code est abîmé. Il marche encore. 📱\n\nLes trois grands carrés donnent sa position au téléphone. Le reste contient le message, plus des données de secours qui permettent de reconstruire ce qui manque. Au niveau de correction le plus élevé, un QR code supporte environ 30 % de dégâts.\n\nEssaie : le code de la vidéo est un vrai. Fais une capture et scanne-la.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#qrcode #technologie #science #astuce #savoircache #briwald",
+ "sources": [
+  "https://help.seagullscientific.com/2016/en/Content/ErrorCorrection_QRCode.html",
+  "https://php-qrcode.readthedocs.io/en/main/Appendix/Terminology.html",
+  "https://www.telerik.com/kendo-jquery-ui/documentation/api/javascript/dataviz/ui/qrcode/configuration/errorcorrection"
+ ],
+ "voice": "../voice/0004.mp3",
+ "words": [
+  {
+   "text": "Ce",
+   "start": 0.0,
+   "end": 0.197
+  },
+  {
+   "text": "QR",
+   "start": 0.244,
+   "end": 0.604
+  },
+  {
+   "text": "code",
+   "start": 0.697,
+   "end": 0.952
+  },
+  {
+   "text": "est",
+   "start": 0.998,
+   "end": 1.115
+  },
+  {
+   "text": "abîmé.",
+   "start": 1.207,
+   "end": 1.718
+  },
+  {
+   "text": "Il",
+   "start": 1.834,
+   "end": 1.985
+  },
+  {
+   "text": "marche",
+   "start": 2.055,
+   "end": 2.299
+  },
+  {
+   "text": "encore.",
+   "start": 2.345,
+   "end": 2.914
+  },
+  {
+   "text": "Les",
+   "start": 3.123,
+   "end": 3.251
+  },
+  {
+   "text": "trois",
+   "start": 3.274,
+   "end": 3.483
+  },
+  {
+   "text": "carrés",
+   "start": 3.506,
+   "end": 3.785
+  },
+  {
+   "text": "guident",
+   "start": 3.843,
+   "end": 4.11
+  },
+  {
+   "text": "ton",
+   "start": 4.133,
+   "end": 4.238
+  },
+  {
+   "text": "téléphone.",
+   "start": 4.272,
+   "end": 4.899
+  },
+  {
+   "text": "Le",
+   "start": 5.108,
+   "end": 5.236
+  },
+  {
+   "text": "reste,",
+   "start": 5.283,
+   "end": 5.654
+  },
+  {
+   "text": "ce",
+   "start": 5.689,
+   "end": 5.817
+  },
+  {
+   "text": "sont",
+   "start": 5.863,
+   "end": 6.002
+  },
+  {
+   "text": "des",
+   "start": 6.026,
+   "end": 6.13
+  },
+  {
+   "text": "zéros",
+   "start": 6.153,
+   "end": 6.56
+  },
+  {
+   "text": "et",
+   "start": 6.641,
+   "end": 6.803
+  },
+  {
+   "text": "des",
+   "start": 6.85,
+   "end": 6.989
+  },
+  {
+   "text": "uns.",
+   "start": 7.105,
+   "end": 7.303
+  },
+  {
+   "text": "Mais",
+   "start": 7.477,
+   "end": 7.651
+  },
+  {
+   "text": "une",
+   "start": 7.709,
+   "end": 7.86
+  },
+  {
+   "text": "partie",
+   "start": 7.895,
+   "end": 8.22
+  },
+  {
+   "text": "ne",
+   "start": 8.243,
+   "end": 8.336
+  },
+  {
+   "text": "sert",
+   "start": 8.382,
+   "end": 8.568
+  },
+  {
+   "text": "qu'à",
+   "start": 8.591,
+   "end": 8.707
+  },
+  {
+   "text": "réparer",
+   "start": 8.777,
+   "end": 9.172
+  },
+  {
+   "text": "l'autre.",
+   "start": 9.195,
+   "end": 9.578
+  },
+  {
+   "text": "Au",
+   "start": 9.752,
+   "end": 9.88
+  },
+  {
+   "text": "niveau",
+   "start": 9.903,
+   "end": 10.147
+  },
+  {
+   "text": "maximum,",
+   "start": 10.205,
+   "end": 10.844
+  },
+  {
+   "text": "il",
+   "start": 10.902,
+   "end": 11.018
+  },
+  {
+   "text": "supporte",
+   "start": 11.076,
+   "end": 11.471
+  },
+  {
+   "text": "environ",
+   "start": 11.494,
+   "end": 11.865
+  },
+  {
+   "text": "trente",
+   "start": 11.958,
+   "end": 12.272
+  },
+  {
+   "text": "pour",
+   "start": 12.295,
+   "end": 12.434
+  },
+  {
+   "text": "cent",
+   "start": 12.481,
+   "end": 12.632
+  },
+  {
+   "text": "de",
+   "start": 12.655,
+   "end": 12.725
+  },
+  {
+   "text": "dégâts.",
+   "start": 12.76,
+   "end": 13.155
+  },
+  {
+   "text": "Un",
+   "start": 13.398,
+   "end": 13.514
+  },
+  {
+   "text": "logo",
+   "start": 13.561,
+   "end": 13.863
+  },
+  {
+   "text": "en",
+   "start": 13.909,
+   "end": 13.979
+  },
+  {
+   "text": "plein",
+   "start": 14.06,
+   "end": 14.281
+  },
+  {
+   "text": "milieu",
+   "start": 14.304,
+   "end": 14.583
+  },
+  {
+   "text": "?",
+   "start": 14.699,
+   "end": 14.768
+  },
+  {
+   "text": "Juste",
+   "start": 15.012,
+   "end": 15.291
+  },
+  {
+   "text": "un",
+   "start": 15.314,
+   "end": 15.36
+  },
+  {
+   "text": "dégât",
+   "start": 15.407,
+   "end": 15.627
+  },
+  {
+   "text": "bien",
+   "start": 15.662,
+   "end": 15.86
+  },
+  {
+   "text": "placé.",
+   "start": 15.895,
+   "end": 16.301
+  },
+  {
+   "text": "Savoir",
+   "start": 16.417,
+   "end": 16.707
+  },
+  {
+   "text": "caché.",
+   "start": 16.754,
+   "end": 17.125
+  },
+  {
+   "text": "Abonne-toi.",
+   "start": 17.172,
+   "end": 17.926
+  }
+ ]
+}

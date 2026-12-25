@@ -28,5 +28,15 @@
   "scheduled_for": "2026-12-24T18:00:00 Europe/Zurich",
   "metricool": "ok (programmé)",
   "voice": "oui"
+ },
+ {
+  "number": 4,
+  "date": "2026-12-25",
+  "theme": "QR code : il reste lisible même abîmé grâce à la correction d'erreurs",
+  "title": "Ce QR code est abîmé, il marche encore",
+  "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0004.mp4",
+  "scheduled_for": "2026-12-25T18:00:00 Europe/Zurich",
+  "metricool": "ok (programmé)",
+  "voice": "oui"
  }
 ]

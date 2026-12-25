@@ -5,7 +5,7 @@ Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écr
 - ~~Carte sans contact : elle n'a pas de pile, le terminal l'alimente à distance.~~ (vidéo 2)
 - Micro-ondes : la grille de la porte laisse passer la lumière mais bloque les ondes.
 - ~~Casque à réduction de bruit : il ajoute du son pour créer du silence.~~ (vidéo 3)
-- QR code : il reste lisible même en partie abîmé.
+- ~~QR code : il reste lisible même en partie abîmé.~~ (vidéo 4)
 - Code-barres : son dernier chiffre sert à vérifier les autres.
 - Hublot d'avion : à quoi sert le petit trou.
 - Écran tactile : pourquoi il ignore un gant ordinaire.
