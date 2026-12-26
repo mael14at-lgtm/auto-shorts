@@ -1,0 +1,43 @@
+{
+ "number": 5,
+ "engine": "savoir",
+ "theme": "hublot d'avion : le petit trou équilibre la pression et limite la buée",
+ "scenes": [
+  {
+   "say": "Ce petit trou dans ton hublot est fait exprès.",
+   "min": 3.9
+  },
+  {
+   "say": "À onze mille mètres, l'air est glacial et rare.",
+   "min": 5
+  },
+  {
+   "say": "Ton hublot a trois vitres. Le trou est dans celle du milieu.",
+   "min": 4.8
+  },
+  {
+   "say": "L'air passe par le trou : la vitre extérieure porte tout.",
+   "min": 6.4
+  },
+  {
+   "say": "Si elle casse, celle du milieu prend le relais.",
+   "min": 4.8
+  },
+  {
+   "say": "Et le trou évacue l'humidité. Ta photo de l'aile lui dit merci.",
+   "min": 6
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4.2
+  }
+ ],
+ "title": "Ce trou dans ton hublot est fait exprès",
+ "caption": "Le petit trou dans ton hublot d'avion est fait exprès. ✈️\n\nUn hublot a trois vitres, et le trou est dans celle du milieu. Il laisse passer l'air de la cabine : la vitre extérieure porte alors toute la pression, et celle du milieu reste en réserve si elle casse. Il évacue aussi l'humidité, donc moins de buée.\n\nTu l'avais déjà remarqué ?\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#avion #hublot #aviation #science #savoircache #briwald",
+ "sources": [
+  "https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes",
+  "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+  "https://time.com/4725944/tiny-hole-airplane-windows-travel",
+  "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/earth-atmosphere-model-metric"
+ ]
+}

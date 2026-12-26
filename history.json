@@ -38,5 +38,15 @@
   "scheduled_for": "2026-12-25T18:00:00 Europe/Zurich",
   "metricool": "ok (programmé)",
   "voice": "oui"
+ },
+ {
+  "number": 5,
+  "date": "2026-12-26",
+  "theme": "hublot d'avion : le petit trou équilibre la pression et limite la buée",
+  "title": "Ce trou dans ton hublot est fait exprès",
+  "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0005.mp4",
+  "scheduled_for": "2026-12-26T18:00:00 Europe/Zurich",
+  "metricool": "ok (programmé)",
+  "voice": "non : crédits ElevenLabs épuisés (117 restants, retour vers le 19/01/2027)"
  }
 ]

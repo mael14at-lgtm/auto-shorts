@@ -7,7 +7,7 @@ Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écr
 - ~~Casque à réduction de bruit : il ajoute du son pour créer du silence.~~ (vidéo 3)
 - ~~QR code : il reste lisible même en partie abîmé.~~ (vidéo 4)
 - Code-barres : son dernier chiffre sert à vérifier les autres.
-- Hublot d'avion : à quoi sert le petit trou.
+- ~~Hublot d'avion : à quoi sert le petit trou.~~ (vidéo 5)
 - Écran tactile : pourquoi il ignore un gant ordinaire.
 - La seconde : elle est définie par un atome de césium.
 - Wi-Fi et micro-ondes : des ondes de fréquence voisine.
