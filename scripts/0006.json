@@ -1,0 +1,43 @@
+{
+ "number": 6,
+ "engine": "savoir",
+ "theme": "micro-ondes : la grille de la porte laisse passer la lumière mais bloque les ondes",
+ "scenes": [
+  {
+   "say": "La lumière sort du four. Les micro-ondes, non.",
+   "min": 4
+  },
+  {
+   "say": "Une micro-onde mesure environ douze centimètres.",
+   "min": 4.5
+  },
+  {
+   "say": "Les trous de la grille sont bien trop petits pour elle.",
+   "min": 4.8
+  },
+  {
+   "say": "La lumière est environ deux cent mille fois plus courte. Elle passe.",
+   "min": 4.8
+  },
+  {
+   "say": "Alors l'onde rebondit sur le métal, jusqu'à ton plat.",
+   "min": 4.8
+  },
+  {
+   "say": "Tu ouvres la porte ? Tout s'arrête. Même une seconde avant le bip.",
+   "min": 5.6
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4.2
+  }
+ ],
+ "title": "Pourquoi tu vois ton plat, mais pas les micro-ondes",
+ "caption": "La grille de ton micro-ondes laisse sortir la lumière, mais garde les ondes. 🍝\n\nUne micro-onde mesure environ 12 cm. Les trous de la grille sont bien trop petits pour elle : le métal la renvoie vers ton plat. La lumière visible est environ 200 000 fois plus courte, donc elle passe. Et dès que tu ouvres la porte, une sécurité coupe les ondes.\n\nTu ouvres avant le bip, toi aussi ?\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#microondes #cuisine #physique #science #savoircache #briwald",
+ "sources": [
+  "https://www.bag.admin.ch/dam/bag/fr/dokumente/str/nis/faktenblaetter-emf/faktenblatt-mikrowellenofen.pdf.download.pdf/faktenblatt%20mikrowellenofen%20f.pdf",
+  "https://www.mentalfloss.com/science/physics/mesh-grate-microwave-purpose",
+  "https://patents.google.com/patent/US3544751A/en",
+  "https://www.law.cornell.edu/cfr/text/21/1030.10"
+ ]
+}

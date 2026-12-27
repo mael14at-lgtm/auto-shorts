@@ -48,5 +48,15 @@
   "scheduled_for": "2026-12-26T18:00:00 Europe/Zurich",
   "metricool": "ok (programmé)",
   "voice": "non : crédits ElevenLabs épuisés (117 restants, retour vers le 19/01/2027)"
+ },
+ {
+  "number": 6,
+  "date": "2026-12-27",
+  "theme": "micro-ondes : la grille de la porte laisse passer la lumière mais bloque les ondes",
+  "title": "Pourquoi tu vois ton plat, mais pas les micro-ondes",
+  "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0006.mp4",
+  "scheduled_for": "2026-12-27T18:00:00 Europe/Zurich",
+  "metricool": "ok (programmé)",
+  "voice": "non : crédits ElevenLabs épuisés (117 restants, retour vers le 19/01/2027)"
  }
 ]
