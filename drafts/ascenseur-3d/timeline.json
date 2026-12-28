@@ -1,0 +1,105 @@
+{
+ "total": 30.0,
+ "cuts": [
+  0,
+  4.476,
+  8.628,
+  10.381,
+  15.076,
+  18.305,
+  28.154,
+  30.0
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Le câble de ton ascenseur casse.",
+   "at": 0.1,
+   "end": 1.863
+  },
+  {
+   "scene": 0,
+   "text": "Et pourtant, tu ne vas pas t'écraser.",
+   "at": 2.023,
+   "end": 4.256
+  },
+  {
+   "scene": 1,
+   "text": "D'abord, il n'y a pas un seul câble.",
+   "at": 4.596,
+   "end": 6.72
+  },
+  {
+   "scene": 1,
+   "text": "Il y en a souvent 4 à 8.",
+   "at": 6.88,
+   "end": 8.408
+  },
+  {
+   "scene": 2,
+   "text": "Et si tous les câbles lâchent ?",
+   "at": 8.748,
+   "end": 10.161
+  },
+  {
+   "scene": 3,
+   "text": "La cabine prend de la vitesse.",
+   "at": 10.501,
+   "end": 12.102
+  },
+  {
+   "scene": 3,
+   "text": "Une roue tourne trop vite, et déclenche le frein.",
+   "at": 12.262,
+   "end": 14.856
+  },
+  {
+   "scene": 4,
+   "text": "Des mâchoires attrapent les rails.",
+   "at": 15.196,
+   "end": 16.751
+  },
+  {
+   "scene": 4,
+   "text": "La cabine s'arrête.",
+   "at": 16.911,
+   "end": 18.085
+  },
+  {
+   "scene": 5,
+   "text": "En 1854, un inventeur le prouve devant la foule.",
+   "at": 18.425,
+   "end": 22.332
+  },
+  {
+   "scene": 5,
+   "text": "Debout sur la plateforme, il fait couper la corde.",
+   "at": 22.492,
+   "end": 25.207
+  },
+  {
+   "scene": 5,
+   "text": "Elle tombe de quelques centimètres.",
+   "at": 25.367,
+   "end": 27.012
+  },
+  {
+   "scene": 5,
+   "text": "Et s'arrête.",
+   "at": 27.172,
+   "end": 27.934
+  },
+  {
+   "scene": 6,
+   "text": "Alors détends-toi.",
+   "at": 28.274,
+   "end": 29.209
+  },
+  {
+   "scene": 6,
+   "text": "Même si…",
+   "at": 29.369,
+   "end": 29.987
+  }
+ ]
+}
