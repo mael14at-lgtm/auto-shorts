@@ -1,0 +1,42 @@
+{
+ "number": 7,
+ "engine": "savoir",
+ "theme": "code-barres : le dernier chiffre vérifie tous les autres",
+ "scenes": [
+  {
+   "say": "Le dernier chiffre d'un code-barres surveille tous les autres.",
+   "min": 4
+  },
+  {
+   "say": "Multiplie les chiffres par un, puis par trois, et additionne tout.",
+   "min": 5
+  },
+  {
+   "say": "Le dernier chiffre complète le total jusqu'à la dizaine.",
+   "min": 4.8
+  },
+  {
+   "say": "Un chiffre mal lu ? Le compte n'est plus rond : refusé.",
+   "min": 5
+  },
+  {
+   "say": "Une seule erreur est toujours repérée.",
+   "min": 4.8
+  },
+  {
+   "say": "Ça ne bipe pas ? On tape les treize chiffres, et lui veille.",
+   "min": 5.4
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 4.2
+  }
+ ],
+ "title": "Le dernier chiffre du code-barres surveille les autres",
+ "caption": "Le dernier chiffre d'un code-barres ne décrit pas le produit : il vérifie les autres. 🛒\n\nMultiplie les 12 premiers chiffres par 1, puis 3, puis 1, puis 3… et additionne. Le 13e complète le total jusqu'à la dizaine suivante. Si un seul chiffre est mal lu, le compte n'est plus rond et la caisse refuse.\n\nEssaie avec un produit de ta cuisine : ça tombe rond ?\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#codebarres #maths #courses #astuce #savoircache #briwald",
+ "sources": [
+  "https://en.wikipedia.org/wiki/International_Article_Number",
+  "https://en.wikipedia.org/wiki/Check_digit",
+  "https://www.omnicalculator.com/finance/gtin-check-digit"
+ ]
+}
