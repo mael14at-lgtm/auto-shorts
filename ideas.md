@@ -14,5 +14,5 @@ Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écr
 - Reconnaissance de musique : une chanson devient une carte de points.
 - Photo JPEG : ce que l'image jette sans que tu le voies.
 - Ascenseur : le frein qui se bloque si le câble lâche.
-- Captcha : ce que tes réponses ont aidé à lire.
+- Captcha : ce que tes réponses ont aidé à lire. (script prêt : 0009)
 - Passeport : la puce cachée dans la couverture.
