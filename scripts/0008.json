@@ -1,0 +1,23 @@
+{
+ "number": 8,
+ "engine": "savoir",
+ "theme": "écran tactile : il ignore un gant ordinaire mais réagit à une saucisse",
+ "scenes": [
+  { "say": "Ton écran ignore ton gant, mais pas une saucisse.", "min": 4.8 },
+  { "say": "Sous le verre, une grille invisible crée un champ électrique.", "min": 4.8 },
+  { "say": "Ton doigt conduit l'électricité : il en détourne une partie.", "min": 5 },
+  { "say": "L'écran repère le creux : il sait où tu touches.", "min": 4.8 },
+  { "say": "Le gant isole : le signal bouge à peine.", "min": 5 },
+  { "say": "Hiver deux mille dix, en Corée du Sud : la saucisse remplace le doigt.", "min": 5.4 },
+  { "say": "Savoir caché. Abonne-toi.", "min": 4.2 }
+ ],
+ "title": "Ton écran ignore ton gant, mais pas une saucisse",
+ "caption": "Ton écran ignore ton gant, mais pas une saucisse. 🌭\n\nSous le verre, une grille transparente crée un petit champ électrique. Ton doigt conduit l'électricité : il en détourne une partie, et l'écran repère l'endroit exact. Un gant ordinaire isole ton doigt, donc presque rien ne change. Les gants tactiles ont un fil conducteur au bout des doigts.\n\nEt la saucisse ? Elle conduit aussi. En Corée du Sud, pendant l'hiver 2010, des gens l'ont utilisée pour garder leurs gants.\n\nTu essaies, ou tu la manges ?\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#ecrantactile #smartphone #hiver #science #savoircache #briwald",
+ "sources": [
+  "https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work",
+  "https://scienceline.org/?p=14058",
+  "https://en.wikipedia.org/wiki/Capacitive_sensing",
+  "https://www.popsci.com/technology/article/2010-02/meat-iphone-sausage-stylus",
+  "https://www.theregister.co.uk/2010/02/12/korean_sausage_stylus"
+ ]
+}

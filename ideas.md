@@ -8,7 +8,7 @@ Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écr
 - ~~QR code : il reste lisible même en partie abîmé.~~ (vidéo 4)
 - ~~Code-barres : son dernier chiffre sert à vérifier les autres.~~ (vidéo 7)
 - ~~Hublot d'avion : à quoi sert le petit trou.~~ (vidéo 5)
-- Écran tactile : pourquoi il ignore un gant ordinaire.
+- ~~Écran tactile : pourquoi il ignore un gant ordinaire.~~ (vidéo 8)
 - La seconde : elle est définie par un atome de césium.
 - Wi-Fi et micro-ondes : des ondes de fréquence voisine.
 - Reconnaissance de musique : une chanson devient une carte de points.
