@@ -7,7 +7,8 @@ Pistes seulement : **chaque fait doit être vérifié** (2 sources) avant d'écr
 Trames à redessiner et à compléter, faits à revérifier comme d'habitude. Scripts détaillés dans l'analyse
 liée dans `RESULTATS.md`.
 
-1. **Capuchon de stylo : le trou laisse passer l'air s'il est avalé de travers.**
+1. ~~Capuchon de stylo~~ (vidéo 9, déjà montée : ne pas refaire)
+   **Le trou laisse passer l'air s'il est avalé de travers.**
    Accroche : « Ce trou est là pour te laisser respirer. » Première image : capuchon géant, trou entouré.
    Prudence : ne pas dire que le trou sauve à coup sûr, ni montrer un enfant en détresse. Rappeler en légende
    d'appeler les secours (144 en Suisse) en cas d'étouffement. La date de 1991 est à confirmer.
@@ -36,5 +37,5 @@ liée dans `RESULTATS.md`.
 - Reconnaissance de musique : une chanson devient une carte de points.
 - Photo JPEG : ce que l'image jette sans que tu le voies.
 - Ascenseur : le frein qui se bloque si le câble lâche.
-- Captcha : ce que tes réponses ont aidé à lire. (script prêt : 0009)
+- Captcha : ce que tes réponses ont aidé à lire. (script prêt mais mis de côté le 29/12/2026, ancien style bleuté : `drafts/captcha`)
 - Passeport : la puce cachée dans la couverture.

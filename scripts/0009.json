@@ -1,23 +1,15 @@
 {
  "number": 9,
- "engine": "savoir",
- "theme": "captcha : un des deux mots servait à recopier de vieux livres",
- "scenes": [
-  { "say": "Un seul mot te teste.", "min": 3.5 },
-  { "say": "En 2008 : l'équivalent de 160 livres par jour.", "min": 4.5 },
-  { "say": "L'ordinateur cale sur un mot sur cinq.", "min": 4.5 },
-  { "say": "Le mot illisible part dans un captcha.", "min": 4.5 },
-  { "say": "Trois réponses identiques : mot validé.", "min": 4.5 },
-  { "say": "Sans le savoir, tu recopiais un livre.", "min": 4.5 },
-  { "say": "Savoir caché.", "min": 3 }
- ],
- "title": "Ce captcha avait 2 mots, un seul servait à te tester",
- "caption": "Les anciens captchas avaient deux mots. Un seul servait à te tester. 🤖\n\nL'autre venait d'un vieux livre ou d'un journal scanné, que l'ordinateur n'arrivait pas à lire. Quand plusieurs personnes tapaient la même réponse, le mot était validé. En 2008, reCAPTCHA recopiait ainsi l'équivalent d'environ 160 livres par jour, dont des archives du New York Times.\n\nEnvoie-la à quelqu'un qui râlait devant les captchas.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#captcha #internet #livres #science #savoircache #briwald",
+ "date": "2026-12-30",
+ "ready_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3O4bTH8kwdzsnE1YiKr2SKdQUEB/4ae5dc75-1269-4b69-84d2-56d0a874404a.mp4",
+ "theme": "capuchon de stylo : le trou laisse passer un peu d'air s'il est avalé de travers",
+ "say": "Ce trou est là pour te laisser respirer. On mâchonne tous nos stylos. Et parfois, le capuchon part de travers. Sans trou, il peut bloquer l'air. Avec le trou, un peu d'air passe encore. C'est même prévu par une norme de sécurité. Ça laisse du temps aux secours. Et le tien, il a un trou ?",
+ "title": "Pourquoi ton capuchon de stylo a un trou ?",
+ "caption": "Ce trou n'est pas là pour faire joli. 🖊️\n\nSi quelqu'un avale un capuchon de travers, l'air peut encore passer un peu par le trou. Beaucoup de capuchons suivent pour ça une norme de sécurité, l'ISO 11540.\n\nAttention : le trou ne remplace pas les secours. En cas d'étouffement, appelle tout de suite le 144 en Suisse, ou le 112.\n\nRegarde ton stylo : il a un trou ?\n\n#stylo #ecole #lesaviezvous #science #savoircache #briwald",
  "sources": [
-  "https://www.site.uottawa.ca/~stan/csi2911/reCaptcha_Science.pdf",
-  "https://www.scientificamerican.com/article/human-book-scanners-on-the-web/",
-  "https://www.npr.org/2008/08/14/93605988/web-security-words-help-digitize-old-books",
-  "https://phys.org/news/2008-08-users-digitizing-quickly-accurately-carnegie.pdf",
-  "https://en.wikipedia.org/wiki/ReCAPTCHA"
- ]
+  "https://www.snopes.com/fact-check/holes-pen-caps-prevent-choking/",
+  "https://maketecheasier.com/bic-cristal-cap-hole-iso-11540/",
+  "https://www.gearpatrol.com/home/hole-pen-cap-explained/"
+ ],
+ "voice_credit": "Voix : ElevenLabs (elevenlabs.io)"
 }

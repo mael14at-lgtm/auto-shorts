@@ -1,0 +1,44 @@
+{
+ "number": 9,
+ "engine": "savoir",
+ "theme": "captcha : un des deux mots servait à recopier de vieux livres",
+ "scenes": [
+  {
+   "say": "Deux mots, mais un seul te teste. Et l'autre ?",
+   "min": 3.5
+  },
+  {
+   "say": "En deux mille huit, ces captchas recopiaient environ cent soixante livres par jour.",
+   "min": 4.5
+  },
+  {
+   "say": "L'ordinateur cale sur jusqu'à un mot sur cinq.",
+   "min": 4.5
+  },
+  {
+   "say": "Alors le mot illisible part dans un captcha.",
+   "min": 4.5
+  },
+  {
+   "say": "Trois réponses identiques, et le mot est validé.",
+   "min": 4.5
+  },
+  {
+   "say": "Sans le savoir, tu recopiais un livre.",
+   "min": 4.5
+  },
+  {
+   "say": "Savoir caché. Abonne-toi.",
+   "min": 3
+  }
+ ],
+ "title": "Ce captcha avait 2 mots, un seul servait à te tester",
+ "caption": "Les anciens captchas avaient deux mots. Un seul servait à te tester. 🤖\n\nL'autre venait d'un vieux livre ou d'un journal scanné, que l'ordinateur n'arrivait pas à lire. Quand plusieurs personnes tapaient la même réponse, le mot était validé. En 2008, reCAPTCHA recopiait ainsi l'équivalent d'environ 160 livres par jour, dont des archives du New York Times.\n\nEnvoie-la à quelqu'un qui râlait devant les captchas.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#captcha #internet #livres #science #savoircache #briwald",
+ "sources": [
+  "https://www.site.uottawa.ca/~stan/csi2911/reCaptcha_Science.pdf",
+  "https://www.scientificamerican.com/article/human-book-scanners-on-the-web/",
+  "https://www.npr.org/2008/08/14/93605988/web-security-words-help-digitize-old-books",
+  "https://phys.org/news/2008-08-users-digitizing-quickly-accurately-carnegie.pdf",
+  "https://en.wikipedia.org/wiki/ReCAPTCHA"
+ ]
+}

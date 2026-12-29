@@ -34,6 +34,11 @@ sans l'accord de l'utilisateur.
 
 ## 1. Écrire le script
 
+**Vidéo déjà montée** : si `scripts/NNNN.json` contient `ready_url`, la vidéo est finie (voix comprise). Sauter les
+étapes 1 à 4. Vérifier que l'adresse répond, puis passer à l'étape 5 avec `ready_url` comme `media` et `video_url`,
+sans changer `title` ni `caption`, et ajouter `voice_credit` à la fin de la légende. Ne pas la recréer : si l'adresse
+ne répond pas, essayer quand même la programmation, puis prévenir l'utilisateur si Metricool la refuse.
+
 **Script préparé à l'avance** : si `scripts/NNNN.json` existe déjà pour ce numéro, l'utiliser tel quel,
 après avoir contrôlé son accroche avec `viral-hooks` (corriger seulement si elle échoue à la checklist),
 puis passer à l'étape 1b s'il n'a pas de champ `voice`, sinon à l'étape 2.
@@ -131,7 +136,12 @@ Les scripts déjà préparés avant le 29/12/2026 gardent leur durée.
 - Dessiner l'objet du sujet : au moins 4 scènes avec des dessins nouveaux, propres à cette vidéo. Pas de scène avec
   seulement du texte, sauf la fin. Ne pas recopier la carte, le globe ou les satellites si le sujet ne les demande pas.
 - Tout bouge en continu : mouvement de caméra, matière, lumière. Une action nette par scène.
-- Garder l'identité : fond sombre, accent cyan, violet en second, rouge pour l'erreur ou le danger, mêmes polices.
+- **Changer de style à chaque vidéo** (demande de l'utilisateur du 29/12/2026 : assez du fond bleuté et des dessins
+  faits à la va-vite). Choisir une palette tirée du sujet (crème et orange, vert forêt, rouge brique, jaune, gris clair...).
+  Pas de fond bleu nuit ou violet, ni deux fois la même palette de suite. Rouge pour le danger, vert pour la solution.
+  Lumière, ombres, matière et profondeur sur l'objet principal : si le dessin fait amateur, le refaire.
+- Ce qui reste fixe d'une vidéo à l'autre : la police et les titres très lisibles. Modèle : la vidéo 9, avec des
+  étiquettes crème arrondies, un texte foncé et un mot-clé orange.
 - Vérifier la toute première image (instant 0) en grand : c'est elle qui arrête le défilement.
 - Le texte à l'écran résume la phrase dite et suffit pour comprendre sans le son.
 
@@ -154,7 +164,12 @@ Chaque scène a une phrase parlée, champ `say` : ce que la voix dit pendant la 
 Le moteur `savoir` découpe la voix par scène tout seul et refuse un script dont les `say` ne correspondent pas
 aux mots de la voix. (Ancien moteur : champ `"vo": [début, fin]` par scène à la place de `words`.)
 
-Si les crédits manquent ou si ElevenLabs échoue : ne pas mettre `voice` ni `words`,
+**Si les crédits manquent ou si ElevenLabs échoue : utiliser la voix gratuite** (demande de l'utilisateur du 29/12/2026) :
+`python3 tools/voix_gratuite.py scripts/NNNN.json`. Elle crée `voice/NNNN.mp3` et remplit `voice` et `words`.
+Ne pas ajouter la mention ElevenLabs dans ce cas ; noter `"voice": "oui (Kokoro)"` dans `history.json`.
+Revenir à ElevenLabs dès que les crédits sont de retour (vers le 19/01/2027).
+
+Si la voix gratuite échoue aussi : ne pas mettre `voice` ni `words`,
 prévenir l'utilisateur dans le résumé,
 rendre la vidéo sans voix, et le noter dans `history.json` (`"voice": "non : <raison>"`).
 
@@ -201,7 +216,7 @@ Outil `createScheduledPost` du connecteur Metricool :
   moins de 15 minutes, prendre maintenant + 15 minutes.
 - `info` :
   - `autoPublish: true`, `draft: false`
-  - `text` : la `caption` du script, puis `Sources : ` et le nom court des sources (sans lien). Si la vidéo a une voix off ElevenLabs,
+  - `text` : la `caption` du script, puis `Sources : ` et le nom court des sources (sans lien). Si la vidéo a une voix off ElevenLabs (pas la voix gratuite),
     ajouter à la fin, sur une nouvelle ligne : `Voix : ElevenLabs (elevenlabs.io)`
     (mention obligatoire avec le plan gratuit d'ElevenLabs). Ne pas l'ajouter si le
     script contient déjà la mention.
