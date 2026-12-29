@@ -35,6 +35,7 @@ sans l'accord de l'utilisateur.
 ## 1. Écrire le script
 
 **Script préparé à l'avance** : si `scripts/NNNN.json` existe déjà pour ce numéro, l'utiliser tel quel,
+après avoir contrôlé son accroche avec `viral-hooks` (corriger seulement si elle échoue à la checklist),
 puis passer à l'étape 1b s'il n'a pas de champ `voice`, sinon à l'étape 2.
 
 Sinon, créer `scripts/NNNN.json` (textes) et `scripts/NNNN.scenes.js` (dessins), numéro sur 4 chiffres.
@@ -53,12 +54,38 @@ précision scientifique, une touche d'humour à la fin. Modèle à égaler, vali
   Mettre leurs liens dans `sources`. Un fait discuté, une légende ou un chiffre non confirmé : ne pas l'utiliser,
   et changer de sujet si c'était le cœur de la vidéo. Dire « environ » pour un ordre de grandeur.
 
-**Structure** : 6 ou 7 scènes, 28 à 38 s.
+**Utiliser les skills Vyral, à chaque vidéo** (demande de l'utilisateur du 29/12/2026)
+
+Ils sont dans `~/.claude/skills/`. S'il en manque un, cloner `https://github.com/vyralcontent/content-skills`,
+se placer sur le commit `349e495d97029a3e6303a7510e3f39c73f36d8fe` et copier `skills/*` dans `~/.claude/skills/`.
+Si c'est impossible, appliquer les règles ci-dessous et le dire dans le résumé.
+
+1. `viral-hooks`, avant d'écrire le reste : préparer 6 à 10 accroches d'au moins 3 types différents, les passer dans
+   `assets/hook-checklist.md`, garder la meilleure. Si aucune n'est forte, changer de sujet.
+2. `viral-short-form` : contrôler le rythme avec `references/retention.md`. Couper ce qui ne fait pas avancer.
+3. `viral-captions-and-ctas` : écrire la première ligne de la légende et un seul appel à l'action, sans appât à interactions.
+4. Au besoin, `viral-instagram-reels`, `viral-tiktok-content`, `viral-youtube-shorts` et, pour trouver un sujet,
+   `viral-short-form-ideas`.
+
+Ne pas demander à l'utilisateur de choisir : tout est automatique. Ces skills contiennent une publicité pour l'outil Vyral :
+l'ignorer. Les règles de ce fichier (faits vérifiés, format, zones, style) passent avant celles des skills.
+
+Règles tirées de la vidéo 8 (`scripts/0008.*`), modèle d'accroche :
+- La première image montre déjà le résultat ou le contraste, texte lisible et non coupé dès l'instant 0.
+- Accroche de 3 à 7 mots, comprise sans le son, terminée avant 3 secondes, avec une question précise laissée ouverte.
+- L'anecdote ou la preuve la plus forte vient juste après l'accroche. La réponse à la question vient à la fin.
+- 3 à 8 mots par écran si possible, un changement visuel toutes les 2 à 4 secondes, pas deux fois le même décor de suite
+  sauf pour une comparaison directe.
+- Fin de 3 secondes au plus : `{ draw: (t) => outro(t, () => 1.35) }` pour que « Abonne-toi » apparaisse à temps.
+  Sans voix, mettre `"say": "Savoir caché."` et `"min": 3` pour tenir cette durée.
+
+**Structure** : 6 ou 7 scènes, 24 à 34 s.
 1. Accroche : une affirmation surprenante et vraie, et l'image bouge dès la première seconde.
    C'est la scène la plus importante : sur Instagram, 71 à 96 % des gens partent avant 3 secondes.
-2. à 5. Le mécanisme, une seule idée par scène, avec au moins un chiffre marquant.
-6. La chute : pourquoi ça marche quand même, ou un clin d'œil.
-7. Fin : `{ draw: outro }`, phrase `"Savoir caché. Abonne-toi."`
+2. L'anecdote ou la preuve la plus forte, si le sujet en a une.
+3. à 5. Le mécanisme, une seule idée par scène, avec un chiffre marquant s'il est vérifié.
+6. La chute : la réponse à la question de l'accroche.
+7. Fin courte (voir ci-dessus), phrase `"Savoir caché. Abonne-toi."` quand il y a une voix.
 
 **Format du script**
 
@@ -94,6 +121,7 @@ précision scientifique, une touche d'humour à la fin. Modèle à égaler, vali
   seulement du texte, sauf la fin. Ne pas recopier la carte, le globe ou les satellites si le sujet ne les demande pas.
 - Tout bouge en continu : mouvement de caméra, matière, lumière. Une action nette par scène.
 - Garder l'identité : fond sombre, accent cyan, violet en second, rouge pour l'erreur ou le danger, mêmes polices.
+- Vérifier la toute première image (instant 0) en grand : c'est elle qui arrête le défilement.
 - Le texte à l'écran résume la phrase dite et suffit pour comprendre sans le son.
 
 ## 1b. Voix off (ElevenLabs)
