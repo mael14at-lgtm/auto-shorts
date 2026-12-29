@@ -7,6 +7,7 @@ Thème : « savoir caché », ce que tu ne vois pas, expliqué en 30 secondes.
   La musique et les effets sonores sont générés par le code : aucun son sous droits.
 - `engine/savoir/` : moteur des vidéos « savoir caché » (outils de dessin, montage calé sur la voix, son).
   Continents : Natural Earth (domaine public), via world-atlas.
+- `RESULTATS.md` : chiffres du compte et de la niche, à lire avant d'écrire.
 - `ideas.md` : sujets possibles, à vérifier avant usage.
 - `PIPELINE.md` : les étapes suivies chaque jour par la tâche planifiée.
 - `scripts/` : le script JSON de chaque vidéo publiée.

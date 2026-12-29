@@ -45,7 +45,12 @@ en images. Promesse : « Ce que tu ne vois pas, expliqué en 30 secondes ». Tut
 précision scientifique, une touche d'humour à la fin. Modèle à égaler, validé par l'utilisateur :
 `examples/savoir-gps.json` + `examples/savoir-gps.scenes.js`. Le regarder avec `--stills` avant de commencer.
 
+**Lire `RESULTATS.md` d'abord** (demande de l'utilisateur du 29/12/2026) : chiffres du compte et de la niche.
+
 **Choisir le sujet**
+- Priorité aux sujets de la liste « Prioritaires » de `ideas.md`, dans l'ordre.
+- Critère : un objet que presque tout le monde possède, avec un **détail visible et bizarre**, et une conséquence
+  ou un enjeu. Écarter les mécanismes invisibles sans détail à montrer, et « Pourquoi X s'appelle X ? ».
 - Piocher dans `ideas.md` ou trouver mieux. Il doit être absent de `history.json`, de `examples/` et du compte
   Metricool (étape 0). Déjà traités aussi : le GPS et Einstein, le trajet d'un message sous l'Atlantique (série INVISIBLE),
   Toumaï et Laetoli (série Histoire de l'humanité).
@@ -79,13 +84,19 @@ Règles tirées de la vidéo 8 (`scripts/0008.*`), modèle d'accroche :
 - Fin de 3 secondes au plus : `{ draw: (t) => outro(t, () => 1.35) }` pour que « Abonne-toi » apparaisse à temps.
   Sans voix, mettre `"say": "Savoir caché."` et `"min": 3` pour tenir cette durée.
 
-**Structure** : 6 ou 7 scènes, 24 à 34 s.
+- L'accroche entière est affichée à l'instant 0, jamais mot par mot. Le détail bizarre est énorme et entouré ou
+  éclairé dès la première image. Si le titre dit « abîmé » ou « penché », cela se voit déjà.
+- Aucun texte posé sur l'objet, un seul texte à la fois.
+- La dernière image ressemble à la première pour créer une boucle.
+
+**Structure** : 5 ou 6 scènes, 17 à 24 s, fin comprise (jamais moins de 15 s, le moteur refuse).
+Les scripts déjà préparés avant le 29/12/2026 gardent leur durée.
 1. Accroche : une affirmation surprenante et vraie, et l'image bouge dès la première seconde.
    C'est la scène la plus importante : sur Instagram, 71 à 96 % des gens partent avant 3 secondes.
 2. L'anecdote ou la preuve la plus forte, si le sujet en a une.
-3. à 5. Le mécanisme, une seule idée par scène, avec un chiffre marquant s'il est vérifié.
-6. La chute : la réponse à la question de l'accroche.
-7. Fin courte (voir ci-dessus), phrase `"Savoir caché. Abonne-toi."` quand il y a une voix.
+3. et 4. Le mécanisme, une seule idée par scène, avec un chiffre marquant s'il est vérifié.
+5. La chute : la réponse à la question de l'accroche.
+6. Fin courte (voir ci-dessus), phrase `"Savoir caché. Abonne-toi."` quand il y a une voix.
 
 **Format du script**
 
@@ -99,7 +110,7 @@ Règles tirées de la vidéo 8 (`scripts/0008.*`), modèle d'accroche :
 }
 ```
 
-`say` : 1 ou 2 phrases, nombres en toutes lettres. **350 caractères maximum au total** (crédits ElevenLabs limités).
+`say` : 1 ou 2 phrases, nombres en toutes lettres. **260 caractères maximum au total** (crédits ElevenLabs limités).
 `min` (optionnel) : durée minimale de la scène, en secondes.
 
 **Dessiner les scènes** (`scripts/NNNN.scenes.js`, même structure que l'exemple, dans une fonction `(() => { ... })();`)
