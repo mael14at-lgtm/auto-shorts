@@ -13,7 +13,8 @@ liée dans `RESULTATS.md`.
    Prudence : ne pas dire que le trou sauve à coup sûr, ni montrer un enfant en détresse. Rappeler en légende
    d'appeler les secours (144 en Suisse) en cas d'étouffement. La date de 1991 est à confirmer.
    Pistes : https://www.snopes.com/fact-check/holes-pen-caps-prevent-choking/ ; https://maketecheasier.com/bic-cristal-cap-hole-iso-11540/
-2. **Flèche de la souris : droite au départ, penchée à cause des gros pixels.**
+2. ~~Flèche de la souris~~ (vidéo 10, déjà montée : ne pas refaire)
+   **Flèche de la souris : droite au départ, penchée à cause des gros pixels.**
    Accroche : « Ta souris est penchée. Au début, elle était droite. » Première image : la flèche droite bascule.
    Pistes : https://gizmodo.com/why-your-mouse-cursor-is-slanted-instead-of-straight-1524402432 ; document Xerox PARC de 1981
 3. **Touches F et J : deux barres qui guident les mains sans regarder.**

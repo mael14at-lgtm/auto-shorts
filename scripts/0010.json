@@ -1,0 +1,15 @@
+{
+ "number": 10,
+ "date": "2026-12-31",
+ "ready_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0010.mp4",
+ "theme": "flèche de souris : droite au départ, penchée à cause des gros pixels",
+ "say": "Ta flèche de souris est penchée. Et ce n'est pas pour faire joli ! Au début, elle était droite. Mais sur les vieux écrans, elle tenait dans seize pixels sur seize. Droite, elle s'affichait mal. Alors chez Xerox, on l'a penchée. Un bord vertical, un bord en diagonale : elle devient nette ! Nos écrans ont changé. Elle, elle est restée penchée. Et maintenant, tu ne verras plus que ça.",
+ "title": "Pourquoi la flèche de ta souris est penchée",
+ "caption": "Ta flèche de souris est penchée, et ce n'est pas pour faire joli. 🖱️\n\nAu début, elle était droite. Mais sur les vieux écrans, elle tenait dans 16 pixels sur 16 : ses deux bords obliques sortaient en escalier irrégulier. Chez Xerox, dans les années 70, on l'a penchée. Un bord devient vertical, l'autre suit une diagonale propre : elle se lit tout de suite.\n\nNos écrans ont changé. La flèche, non.\n\nEnvoie-la à quelqu'un qui passe ses journées devant un écran.\n\nSavoir caché : ce que tu ne vois pas, expliqué en 30 secondes.\n\n#souris #ordinateur #informatique #design #savoircache #briwald",
+ "sources": [
+  "https://jameshk.com/mouse-cursor",
+  "https://www.cs.ubc.ca/~fisher/CHI05.pdf",
+  "Alto Hardware Manual (Xerox PARC, bitsavers.org)"
+ ],
+ "voice_credit": "Voix : ElevenLabs (elevenlabs.io)"
+}
