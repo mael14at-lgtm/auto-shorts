@@ -86,7 +86,17 @@
   "title": "Pourquoi ton capuchon de stylo a un trou ?",
   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3O4bTH8kwdzsnE1YiKr2SKdQUEB/4ae5dc75-1269-4b69-84d2-56d0a874404a.mp4",
   "scheduled_for": "2026-12-30T18:00:00 Europe/Zurich",
-  "metricool": "ok (programmé)",
+  "metricool": "instagram et tiktok ok ; youtube erreur : limite de 4 vidéos YouTube par mois (Metricool gratuit)",
+  "voice": "oui (ElevenLabs, vidéo déjà montée)"
+ },
+ {
+  "number": 10,
+  "date": "2026-12-31",
+  "theme": "flèche de souris : droite au départ, penchée à cause des gros pixels",
+  "title": "Pourquoi la flèche de ta souris est penchée",
+  "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0010.mp4",
+  "scheduled_for": "2026-12-31T18:00:00 Europe/Zurich",
+  "metricool": "ok (programmé) ; youtube risque d'être refusé (limite de 4 par mois)",
   "voice": "oui (ElevenLabs, vidéo déjà montée)"
  }
 ]
