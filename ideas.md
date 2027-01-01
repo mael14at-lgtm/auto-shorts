@@ -17,7 +17,7 @@ liée dans `RESULTATS.md`.
    **Flèche de la souris : droite au départ, penchée à cause des gros pixels.**
    Accroche : « Ta souris est penchée. Au début, elle était droite. » Première image : la flèche droite bascule.
    Pistes : https://gizmodo.com/why-your-mouse-cursor-is-slanted-instead-of-straight-1524402432 ; document Xerox PARC de 1981
-3. **Touches F et J : deux barres qui guident les mains sans regarder.**
+3. ~~Touches F et J : deux barres qui guident les mains sans regarder.~~ (vidéo 11, déjà programmée : ne pas refaire)
    Accroche : « Ferme les yeux. Ton clavier te guide quand même. » Première image : F et J en très gros plan.
    Piste : https://www.mentalfloss.com/technology/computers/reason-for-bumps-on-computer-keys
 4. **Rayures du dentifrice : pourquoi elles ne se mélangent pas dans le tube.** (faits à chercher)

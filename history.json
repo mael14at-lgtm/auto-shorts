@@ -96,7 +96,16 @@
   "title": "Pourquoi la flèche de ta souris est penchée",
   "video_url": "https://raw.githubusercontent.com/mael14at-lgtm/auto-shorts/media/0010.mp4",
   "scheduled_for": "2026-12-31T18:00:00 Europe/Zurich",
-  "metricool": "ok (programmé) ; youtube risque d'être refusé (limite de 4 par mois)",
+  "metricool": "instagram et tiktok ok ; youtube erreur : limite de 4 vidéos YouTube par mois (Metricool gratuit)",
   "voice": "oui (ElevenLabs, vidéo déjà montée)"
+ },
+ {
+  "number": 11,
+  "date": "2027-01-01",
+  "theme": "touches F et J : deux petites barres guident les index sans regarder",
+  "title": "Pourquoi le F et le J ont une petite barre ?",
+  "video_url": "https://static.metricool.com/planner/202612/8383078-file-9768183112990087372.mp4",
+  "scheduled_for": "2027-01-01T18:00:00 Europe/Zurich",
+  "metricool": "déjà programmé dans Metricool le 30/12/2026, hors de la tâche quotidienne"
  }
 ]
