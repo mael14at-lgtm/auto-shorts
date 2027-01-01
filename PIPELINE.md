@@ -143,6 +143,11 @@ Les scripts déjà préparés avant le 29/12/2026 gardent leur durée.
 - Ce qui reste fixe d'une vidéo à l'autre : la police et les titres très lisibles. Modèle : la vidéo 9, avec des
   étiquettes crème arrondies, un texte foncé et un mot-clé orange.
 - Vérifier la toute première image (instant 0) en grand : c'est elle qui arrête le défilement.
+- **Image de couverture** (demande de l'utilisateur du 01/01/2027) : choisir un instant des 3 premières secondes où l'on voit
+  à la fois l'objet en très grand (au moins la moitié de la largeur), sur un fond clair ou coloré, et une question ou une
+  accroche de 2 à 5 mots, entière. Jamais un schéma, un calcul ou une étape de l'explication. La regarder réduite à
+  200 px de large : si on ne reconnaît pas l'objet ou si le texte est illisible, refaire l'accroche.
+  Noter l'instant en millisecondes dans le script : `"cover_ms": 800`. Il sert à l'étape 5.
 - Le texte à l'écran résume la phrase dite et suffit pour comprendre sans le son.
 
 ## 1b. Voix off (ElevenLabs)
@@ -221,6 +226,9 @@ Outil `createScheduledPost` du connecteur Metricool :
     (mention obligatoire avec le plan gratuit d'ElevenLabs). Ne pas l'ajouter si le
     script contient déjà la mention.
   - `media` : [URL publique de l'étape 4]
+  - `videoCoverMilliseconds` : le `cover_ms` du script. Sans lui, YouTube prend une image au hasard au milieu de la vidéo.
+    Script sans `cover_ms` : choisir l'instant dans la vidéo finie, avec les règles de l'étape 1. Si Metricool répond
+    `VIDEO_THUMBNAIL_NOT_APPLICABLE`, renvoyer le même post sans ce champ et le noter dans `history.json`.
   - `providers` : `instagram`, `tiktok`, `youtube`
   - `instagramData` : `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
   - `tiktokData` : `{"privacyOption": "PUBLIC_TO_EVERYONE", "title": <title>, "isAigc": true}`
